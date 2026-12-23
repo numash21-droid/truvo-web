@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth dark" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Truvo Global — Verified Secondhand Marketplace, Live Proof &amp; Pro Studio</title>
+  <meta name="description" content="Global anti-scam secondhand marketplace with animated live-capture proof, real client-side SHA-256 cryptography, and non-escrow Boost/Pro monetization." />
+  <meta name="theme-color" content="#060b16" />
+
+  <!-- Official Truvo SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 8 L102 27 L98 40 L60 22 L22 40 L18 27 Z' fill='%2310B981'/%3E%3Cpath d='M18 27 L29 36 L29 66 L18 76 Z' fill='%230F766E'/%3E%3Cpath d='M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 36 Z' fill='%230F766E'/%3E%3Cpath d='M52 24 L60 20 L60 80 L52 86 Z' fill='%2310B981'/%3E%3Cpath d='M60 20 L68 24 L68 74 L60 80 Z' fill='%230D9488'/%3E%3Cpath d='M22 86 L46 66 L54 74 L112 20 L116 26 L53 84 L45 76 L27 92 Z' fill='%2306B6D4'/%3E%3Cpath d='M27 92 L45 76 L53 84 L116 26 L112 36 L53 93 L45 84 L32 97 Z' fill='%230284C7'/%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #060b16;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --glass-bg: rgba(15, 23, 42, 0.58);
+      --glass-bg-strong: rgba(8, 14, 28, 0.84);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --glass-border-hover: rgba(16, 185, 129, 0.5);
+      --input-bg: rgba(15, 23, 42, 0.72);
+      --grid-color: rgba(148, 163, 184, 0.08);
+    }
+
+    html[data-theme="light"] {
+      --bg-base: #e6f4f1;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-bg-strong: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(15, 23, 42, 0.11);
+      --glass-border-hover: rgba(16, 185, 129, 0.55);
+      --input-bg: rgba(255, 255, 255, 0.82);
+      --grid-color: rgba(15, 23, 42, 0.06);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    /* ==================== LAYERED AURORA BACKGROUND ==================== */
+    .aurora-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background: radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.15), transparent 45%),
+                  radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.16), transparent 45%),
+                  radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.15), transparent 50%),
+                  #060b16;
+      transition: background 0.5s ease;
+    }
+    html[data-theme="light"] .aurora-backdrop {
+      background: radial-gradient(circle at 10% 10%, rgba(16, 185, 129, 0.24), transparent 48%),
+                  radial-gradient(circle at 88% 15%, rgba(99, 102, 241, 0.2), transparent 48%),
+                  radial-gradient(circle at 50% 90%, rgba(6, 182, 212, 0.22), transparent 52%),
+                  linear-gradient(135deg, #dcfce7 0%, #e0f2fe 48%, #e0e7ff 100%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(90px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+    html[data-theme="light"] .aurora-orb { opacity: 0.34; }
+    .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, #10b981 0%, transparent 70%); top: -140px; left: -100px; animation: drift1 18s ease-in-out infinite alternate; }
+    .orb-2 { width: 480px; height: 480px; background: radial-gradient(circle, #6366f1 0%, transparent 70%); top: 10%; right: -120px; animation: drift2 22s ease-in-out infinite alternate; }
+    .orb-3 { width: 540px; height: 540px; background: radial-gradient(circle, #06b6d4 0%, transparent 70%); bottom: -180px; left: 25%; animation: drift3 20s ease-in-out infinite alternate; }
+    .orb-4 { width: 380px; height: 380px; background: radial-gradient(circle, #14b8a6 0%, transparent 70%); top: 45%; left: 45%; animation: drift1 25s ease-in-out infinite alternate-reverse; }
+
+    @keyframes drift1 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(80px,60px,0) scale(1.12); } }
+    @keyframes drift2 { 0% { transform: translate3d(0,0,0) scale(1); } 100% { transform: translate3d(-90px,70px,0) scale(1.15); } }
+    @keyframes drift3 { 0% { transform: translate3d(0,0,0) scale(1.05); } 100% { transform: translate3d(60px,-80px,0) scale(0.95); } }
+
+    .tech-grid-layer {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(var(--grid-color) 1.2px, transparent 1.2px),
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+      background-size: 28px 28px, 112px 112px, 112px 112px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 35%, black 40%, transparent 100%);
+    }
+
+    .light-rays {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-35deg, transparent 0px, transparent 140px, rgba(255,255,255,0.02) 140px, rgba(255,255,255,0.02) 190px);
+    }
+
+    /* ==================== CINEMATIC SPLASH INTRO ==================== */
+    #splash-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, #0c1f2e 0%, #060b16 70%);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+    }
+    #splash-intro.splash-hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-stroke {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawShield 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .splash-t-pillar {
+      opacity: 0;
+      transform: scaleY(0.2);
+      transform-origin: center top;
+      animation: pillarRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+    }
+    .splash-check {
+      opacity: 0;
+      transform: translate(-18px, 18px) scale(0.85);
+      animation: checkSweep 0.48s cubic-bezier(0.16, 1, 0.3, 1) 0.68s forwards;
+    }
+    .splash-burst {
+      opacity: 0;
+      transform: scale(0.5);
+      animation: burstGlow 0.7s ease-out 0.85s forwards;
+    }
+    .splash-wordmark {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: wordFade 0.45s ease-out 0.9s forwards;
+    }
+    @keyframes drawShield { to { stroke-dashoffset: 0; } }
+    @keyframes pillarRise { to { opacity: 1; transform: scaleY(1); } }
+    @keyframes checkSweep { to { opacity: 1; transform: translate(0, 0) scale(1); } }
+    @keyframes burstGlow {
+      0% { opacity: 0.9; transform: scale(0.6); }
+      100% { opacity: 0; transform: scale(1.9); }
+    }
+    @keyframes wordFade { to { opacity: 1; transform: translateY(0); } }
+
+    /* ==================== LIVING LOGO MICRO-ANIMATIONS ==================== */
+    .living-logo-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+      filter: drop-shadow(0 0 10px rgba(16, 185, 129, 0.28));
+    }
+    .living-logo-wrap:hover, .group:hover .living-logo-wrap {
+      transform: perspective(300px) rotateY(-10deg) rotateX(6deg) scale(1.07);
+      filter: drop-shadow(0 0 16px rgba(6, 182, 212, 0.6)) drop-shadow(0 0 26px rgba(16, 185, 129, 0.35));
+    }
+    .logo-sheen-overlay {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+    .logo-sheen-overlay::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -120%;
+      width: 60%;
+      height: 180%;
+      background: linear-gradient(105deg, transparent 20%, rgba(255,255,255,0.45) 50%, transparent 80%);
+      transform: rotate(22deg);
+      animation: sheenSweep 3.8s ease-in-out infinite;
+    }
+    @keyframes sheenSweep {
+      0%, 55% { left: -120%; }
+      85%, 100% { left: 160%; }
+    }
+
+    /* ==================== GLASSMORPHISM & CARDS ==================== */
+    .glass-panel {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html[data-theme="light"] .glass-panel { box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.14); }
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .glass-card:hover {
+      border-color: var(--glass-border-hover);
+      box-shadow: 0 20px 42px -12px rgba(16, 185, 129, 0.25);
+      transform: translateY(-6px);
+    }
+    .glass-input {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      transition: all 0.2s ease;
+    }
+    .glass-input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+      outline: none;
+    }
+
+    /* Boosted Gold-Emerald Shimmer Badge */
+    .boost-badge {
+      background: linear-gradient(110deg, #f59e0b 0%, #fde047 35%, #10b981 70%, #f59e0b 100%);
+      background-size: 220% 100%;
+      animation: shimmerMove 2.6s linear infinite;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 220% 50%; }
+    }
+
+    /* ==================== SECTION ANIMATIONS ==================== */
+    @keyframes floatCard {
+      0%, 100% { transform: perspective(700px) translate3d(0, 0, 0) rotateY(-5deg) rotateX(2deg); }
+      50% { transform: perspective(700px) translate3d(0, -10px, 0) rotateY(4deg) rotateX(-2deg); }
+    }
+    .float-card { animation: floatCard 6s ease-in-out infinite; }
+
+    /* Hero Card Scanning Beam */
+    @keyframes scanBeam {
+      0% { top: -10%; opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { top: 105%; opacity: 0; }
+    }
+    .scan-beam {
+      position: absolute;
+      left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #06b6d4, #10b981, transparent);
+      box-shadow: 0 0 14px 3px rgba(6, 182, 212, 0.7);
+      animation: scanBeam 2.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Orbiting Auth Rings */
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes spinRev { to { transform: rotate(-360deg); } }
+    .orbit-ring-1 { animation: spinSlow 14s linear infinite; }
+    .orbit-ring-2 { animation: spinRev 20s linear infinite; }
+
+    /* Marquee Ticker */
+    @keyframes marquee { 0% { transform: translate3d(0,0,0); } 100% { transform: translate3d(-50%,0,0); } }
+    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Hero Progress Bar */
+    @keyframes heroBar { from { width: 0%; } to { width: 100%; } }
+    .hero-bar-run { animation: heroBar 6.5s linear forwards; }
+
+    /* Scroll Reveal */
+    .reveal-card {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-card.revealed { opacity: 1; transform: translateY(0); }
+
+    /* Heart Burst */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.42); }
+      100% { transform: scale(1); }
+    }
+    .heart-pop { animation: heartPop 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-in { animation: modalIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Reduced Motion Accessibility Mode */
+    html.reduce-motion *,
+    html.reduce-motion *::before,
+    html.reduce-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .float-card, .marquee-track, .hero-bar-run, .scan-beam, .orbit-ring-1, .orbit-ring-2, .logo-sheen-overlay::after {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-400/30 selection:text-emerald-200">
+
+  <!-- ==================== 1. CINEMATIC SPLASH INTRO (1.6s) ==================== -->
+  <div id="splash-intro" role="dialog" aria-label="Truvo Intro">
+    <div class="relative flex flex-col items-center">
+      <!-- Luminous Pulse Burst Ring -->
+      <div class="splash-burst absolute w-40 h-40 rounded-full bg-gradient-to-tr from-emerald-400/50 via-cyan-400/50 to-indigo-500/40 blur-2xl"></div>
+
+      <!-- Animated SVG Logo Drawing -->
+      <svg class="w-28 h-28 sm:w-32 sm:h-32 relative z-10 drop-shadow-[0_0_24px_rgba(16,185,129,0.55)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Animated Shield Outline Draw -->
+        <path class="splash-stroke" d="M60 10 L100 28 L100 67 C100 88 81 102 60 110 C39 102 20 88 20 67 L20 28 Z" stroke="#10B981" stroke-width="4" stroke-linejoin="round" fill="rgba(15,118,110,0.22)" />
+        <!-- Top Emerald Peak -->
+        <path class="splash-t-pillar" d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/>
+        <!-- Bold T Vertical Stem -->
+        <path class="splash-t-pillar" d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/>
+        <path class="splash-t-pillar" d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0F766E"/>
+        <!-- Cyan Verified Checkmark Ribbon -->
+        <g class="splash-check">
+          <path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/>
+          <path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/>
+        </g>
+      </svg>
+
+      <!-- Wordmark -->
+      <div class="splash-wordmark mt-4 text-center">
+        <p class="text-3xl font-extrabold tracking-tight text-white">Truvo <span class="text-emerald-400">Global</span></p>
+        <p class="text-xs font-mono text-cyan-300 mt-1 tracking-widest uppercase">Verified Secondhand &bull; SHA-256</p>
+      </div>
+    </div>
+
+    <button type="button" onclick="dismissSplash()"
+      class="mt-8 px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-slate-300 transition">
+      Skip Intro &rarr;
+    </button>
+  </div>
+
+  <!-- ==================== LAYERED AURORA & PARTICLE BACKGROUND ==================== -->
+  <div class="aurora-backdrop" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div class="aurora-orb orb-4"></div>
+    <div class="tech-grid-layer"></div>
+    <div class="light-rays"></div>
+  </div>
+  <canvas id="particle-canvas" class="fixed inset-0 -z-[1] pointer-events-none opacity-60"></canvas>
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="fixed inset-0 z-[110] pointer-events-none hidden"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-4 sm:right-6 z-[105] flex flex-col gap-2 max-w-xs w-[90%] pointer-events-none"></div>
+
+  <!-- Hidden Custom GIF Logo Input -->
+  <input type="file" id="custom-gif-input" accept="image/gif,image/webp,image/png" class="hidden" onchange="handleCustomGifLogo(event)" />
+
+  <!-- ==================== 2. STICKY GLASSMORPHIC NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 glass-strong">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
+
+        <!-- Brand with Living Truvo Logo -->
+        <a href="#" onclick="switchMainTab('feed'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="living-logo-wrap w-10 h-10 shrink-0">
+            <!-- Custom GIF Slot (Hidden until user uploads a GIF) -->
+            <img id="nav-custom-gif" src="" alt="Truvo Animated GIF Logo" class="hidden w-10 h-10 rounded-xl object-contain" />
+            <!-- Default Animated Vector SVG Logo -->
+            <svg id="nav-svg-logo" class="w-10 h-10" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Truvo Logo">
+              <path d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/>
+              <path d="M18 27 L29 35 L29 66 L18 76 Z" fill="#0F766E"/>
+              <path d="M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 35 Z" fill="#0F766E"/>
+              <path d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/>
+              <path d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0D9488"/>
+              <path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/>
+              <path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/>
+            </svg>
+            <div class="logo-sheen-overlay"></div>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="text-lg sm:text-xl font-extrabold tracking-tight">Truvo</span>
+              <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/30 text-emerald-500 dark:text-emerald-300 text-[9px] font-extrabold uppercase">Global</span>
+            </div>
+            <span class="block text-[10px] font-semibold text-emerald-600 dark:text-emerald-400" data-i18n="brandSub">Verified Recommerce</span>
+          </div>
+        </a>
+
+        <!-- Global Search Bar -->
+        <div class="order-3 lg:order-2 w-full lg:flex-1 relative">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input type="text" id="global-search" oninput="renderMarketplace()"
+            data-i18n-placeholder="searchPlaceholder"
+            placeholder="Cari iPhone, MacBook, Kamera, Kota, atau kode TRV..."
+            class="glass-input w-full pl-10 pr-4 py-2 rounded-xl text-xs sm:text-sm placeholder-slate-400" />
+        </div>
+
+        <!-- Global Controls -->
+        <div class="order-2 lg:order-3 flex items-center gap-1.5 shrink-0">
+          <!-- Motion Accessibility Toggle -->
+          <button type="button" id="motion-toggle-btn" onclick="toggleReducedMotion()" title="Animasi Penuh / Hemat Gerak"
+            class="glass-input w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center hover:border-cyan-400/60 transition">
+            <i id="motion-icon" data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button type="button" onclick="toggleTheme()" title="Midnight Aurora / Daylight Mesh"
+            class="glass-input w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center hover:border-emerald-400/60 transition">
+            <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-amber-400"></i>
+          </button>
+
+          <!-- Language Switcher (ID | EN) -->
+          <div class="glass-input inline-flex items-center p-0.5 rounded-xl">
+            <button type="button" id="lang-btn-id" onclick="setLanguage('id')" class="px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition">ID</button>
+            <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-emerald-400 transition">EN</button>
+          </div>
+
+          <!-- Currency Switcher -->
+          <select id="currency-select" onchange="setCurrency(this.value)" aria-label="Currency"
+            class="glass-input px-2 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold cursor-pointer">
+            <option value="IDR" class="bg-slate-900 text-white">IDR</option>
+            <option value="USD" class="bg-slate-900 text-white">USD</option>
+            <option value="EUR" class="bg-slate-900 text-white">EUR</option>
+            <option value="SGD" class="bg-slate-900 text-white">SGD</option>
+            <option value="GBP" class="bg-slate-900 text-white">GBP</option>
+          </select>
+
+          <!-- Glowing Truvo Pro / Boost Button -->
+          <button type="button" onclick="switchMainTab('pro')"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl boost-badge text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/20 hover:scale-[1.03] transition active:scale-95">
+            <i data-lucide="zap" class="w-3.5 h-3.5 fill-slate-950"></i>
+            <span data-i18n="navProBtn">Truvo Pro / Boost</span>
+          </button>
+
+          <!-- Login / Profile -->
+          <button type="button" id="nav-auth-btn" onclick="openAuthModal('login')"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 text-xs font-extrabold shadow-md transition active:scale-95">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span data-i18n="navLoginBtn">Masuk</span>
+          </button>
+
+          <div id="nav-user-menu" class="hidden relative">
+            <button type="button" onclick="toggleProfileDropdown()"
+              class="glass-input flex items-center gap-1.5 pl-1.5 pr-2 py-1 rounded-xl hover:border-emerald-400/60 transition">
+              <div id="nav-user-avatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">U</div>
+              <span id="nav-user-name" class="hidden md:block text-xs font-extrabold max-w-[85px] truncate">User</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+            </button>
+            <div id="profile-dropdown" class="hidden absolute right-0 mt-2 w-56 glass-panel rounded-2xl p-2 shadow-2xl z-50">
+              <div class="px-3 py-2 border-b border-slate-500/20 mb-1">
+                <p id="dd-user-name" class="text-xs font-extrabold truncate">User</p>
+                <p id="dd-user-email" class="text-[11px] text-slate-400 truncate">user@truvo.global</p>
+              </div>
+              <button type="button" onclick="openProfileView('listings')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-xs font-bold flex items-center gap-2">
+                <i data-lucide="user-check" class="w-4 h-4 text-emerald-400"></i> <span data-i18n="ddProfile">Profil &amp; Barang Saya</span>
+              </button>
+              <button type="button" onclick="openProfileView('favorites')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-emerald-500/15 text-xs font-bold flex items-center justify-between">
+                <span class="flex items-center gap-2"><i data-lucide="heart" class="w-4 h-4 text-rose-400"></i> <span data-i18n="ddFavorites">Favorit Tersimpan</span></span>
+                <span id="dd-fav-count" class="px-1.5 py-0.5 rounded-md bg-rose-500/20 text-rose-400 text-[10px] font-extrabold">0</span>
+              </button>
+              <button type="button" onclick="handleSignOut()" class="w-full text-left px-3 py-2 mt-1 border-t border-slate-500/20 rounded-xl hover:bg-rose-500/15 text-rose-400 text-xs font-bold flex items-center gap-2">
+                <i data-lucide="log-out" class="w-4 h-4"></i> <span data-i18n="ddSignOut">Keluar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module Navigation Tabs -->
+      <nav class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <button type="button" id="mtab-feed" onclick="switchMainTab('feed')"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 shadow-md transition">
+          <i data-lucide="globe" class="w-4 h-4"></i> <span data-i18n="tabFeed">Marketplace</span>
+        </button>
+        <button type="button" id="mtab-studio" onclick="switchMainTab('studio')"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 transition">
+          <i data-lucide="camera" class="w-4 h-4 text-emerald-400"></i> <span data-i18n="tabStudio">Live Proof Studio</span>
+        </button>
+        <button type="button" id="mtab-inspector" onclick="switchMainTab('inspector')"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 transition">
+          <i data-lucide="scan-line" class="w-4 h-4 text-cyan-400"></i> <span data-i18n="tabInspector">Proof Inspector</span>
+        </button>
+        <button type="button" id="mtab-pro" onclick="switchMainTab('pro')"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 transition">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i> <span data-i18n="tabPro">Truvo Pro &amp; Boost</span>
+        </button>
+        <button type="button" id="mtab-legal" onclick="switchMainTab('legal')"
+          class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 transition">
+          <i data-lucide="scale" class="w-4 h-4 text-indigo-400"></i> <span data-i18n="tabLegal">Hukum &amp; Privasi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 3. HERO CAROUSEL & COUNT-UP STATS (FEED ONLY) ==================== -->
+  <section id="hero-section" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-3">
+      <div class="glass-panel rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[250px]">
+          <!-- Left: Slide Content -->
+          <div class="lg:col-span-7 space-y-3.5 relative z-10">
+            <span id="hero-badge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-500 dark:text-emerald-300 text-xs font-extrabold"></span>
+            <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15]"></h1>
+            <p id="hero-desc" class="text-xs sm:text-sm text-slate-500 dark:text-slate-300 max-w-xl leading-relaxed"></p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button type="button" onclick="switchMainTab('studio')"
+                class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/25"
+                data-i18n="heroCtaPrimary">Mulai Verifikasi Barang</button>
+              <button type="button" onclick="switchMainTab('pro')"
+                class="glass-input px-4 sm:px-5 py-2.5 rounded-xl hover:border-amber-400/60 font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+                <span data-i18n="heroCtaPro">Lihat Paket Boost &amp; Pro</span>
+              </button>
+            </div>
+
+            <!-- Animated Count-Up Statistics -->
+            <div class="grid grid-cols-3 gap-3 pt-3 border-t border-slate-500/20 max-w-md">
+              <div>
+                <p class="text-lg sm:text-xl font-extrabold text-emerald-400 font-mono"><span class="count-up" data-target="14820">0</span>+</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-400 font-semibold" data-i18n="statProofs">Bukti SHA-256</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-extrabold text-cyan-400 font-mono"><span class="count-up" data-target="99">0</span>.8%</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-400 font-semibold" data-i18n="statLocal">Privasi Lokal</p>
+              </div>
+              <div>
+                <p class="text-lg sm:text-xl font-extrabold text-amber-400 font-mono"><span class="count-up" data-target="38">0</span>+</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-400 font-semibold" data-i18n="statCities">Kota &amp; Negara</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Floating 3D-Tilting Proof Card with Scanning Beam & Live UTC Clock -->
+          <div class="lg:col-span-5 hidden sm:flex items-center justify-center relative z-10">
+            <div class="float-card relative w-full max-w-sm rounded-2xl bg-slate-950/80 backdrop-blur-xl border border-emerald-400/35 p-4 text-white shadow-2xl space-y-3 overflow-hidden">
+              <div class="scan-beam"></div>
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-300">
+                  <img id="hero-custom-gif" src="" alt="Truvo Logo" class="hidden w-5 h-5 rounded object-contain" />
+                  <svg id="hero-svg-logo" class="w-5 h-5 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/>
+                    <path d="M18 27 L29 35 L29 66 L18 76 Z" fill="#0F766E"/>
+                    <path d="M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 35 Z" fill="#0F766E"/>
+                    <path d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/>
+                    <path d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0D9488"/>
+                    <path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/>
+                    <path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/>
+                  </svg>
+                  TRUVO LIVE PROOF
+                </span>
+                <span class="font-mono text-xs font-extrabold text-cyan-300 bg-white/10 px-2 py-0.5 rounded-md border border-cyan-400/30">TRV-8492</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=300&q=80" alt="Verified item"
+                  onerror="this.src=window.FALLBACK_IMG" class="w-20 h-20 rounded-xl object-cover border border-white/20 shrink-0" />
+                <div class="min-w-0">
+                  <span class="inline-block px-1.5 py-0.5 rounded boost-badge text-slate-950 text-[9px] font-extrabold mb-1">★ BOOSTED</span>
+                  <p class="text-sm font-extrabold text-white truncate">iPhone 14 Pro 256GB</p>
+                  <p id="hero-mock-price" class="text-sm font-extrabold text-emerald-400 mt-0.5">Rp 11.178.000</p>
+                </div>
+              </div>
+              <div class="pt-2 border-t border-white/10 flex items-center justify-between font-mono text-[10px] text-slate-300">
+                <span id="hero-live-utc" class="text-cyan-300 font-bold">UTC ...</span>
+                <span class="text-emerald-300 font-bold">● VERIFIED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Carousel Controls & Progress -->
+        <div class="mt-5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="goHeroSlide(0)" class="hero-dot w-8 h-1.5 rounded-full bg-emerald-400 transition-all"></button>
+            <button type="button" onclick="goHeroSlide(1)" class="hero-dot w-3 h-1.5 rounded-full bg-slate-500/40 transition-all"></button>
+            <button type="button" onclick="goHeroSlide(2)" class="hero-dot w-3 h-1.5 rounded-full bg-slate-500/40 transition-all"></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="goHeroSlide(appState.heroIdx - 1)" aria-label="Previous" class="glass-input w-8 h-8 rounded-lg flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <button type="button" onclick="goHeroSlide(appState.heroIdx + 1)" aria-label="Next" class="glass-input w-8 h-8 rounded-lg flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+        <div class="w-full h-0.5 bg-slate-500/20 rounded-full overflow-hidden mt-3">
+          <div id="hero-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-400 to-indigo-400 hero-bar-run"></div>
+        </div>
+      </div>
+
+      <!-- Infinite Verified Marquee Ticker -->
+      <div class="mt-3 glass-panel rounded-2xl py-2.5 overflow-hidden">
+        <div class="marquee-track text-xs font-bold gap-8">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> iPhone 14 Pro • Jakarta (TRV-8492)</span>
+          <span class="inline-flex items-center gap-1.5 text-cyan-400"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> MacBook Air M2 • Singapore (TRV-3109)</span>
+          <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sony A7 IV • Tokyo (TRV-9921)</span>
+          <span class="inline-flex items-center gap-1.5 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Zero-Escrow • 100% Client-Side SHA-256</span>
+          <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> iPhone 14 Pro • Jakarta (TRV-8492)</span>
+          <span class="inline-flex items-center gap-1.5 text-cyan-400"><span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> MacBook Air M2 • Singapore (TRV-3109)</span>
+          <span class="inline-flex items-center gap-1.5 text-emerald-400"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Sony A7 IV • Tokyo (TRV-9921)</span>
+          <span class="inline-flex items-center gap-1.5 text-amber-400"><span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Zero-Escrow • 100% Client-Side SHA-256</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- ==================== TAB 1: MARKETPLACE GRID ==================== -->
+    <section id="view-feed" class="space-y-5">
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <span class="text-xs font-bold text-slate-400 shrink-0" data-i18n="filterRegion">Wilayah:</span>
+            <div id="region-pills" class="flex items-center gap-1.5"></div>
+          </div>
+          <p id="feed-count" class="text-xs font-bold text-emerald-400"></p>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-2.5 border-t border-slate-500/20">
+          <span class="text-xs font-bold text-slate-400 shrink-0" data-i18n="filterCategory">Kategori:</span>
+          <div id="category-pills" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+
+      <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+
+      <div id="feed-empty" class="hidden glass-panel rounded-2xl text-center py-14">
+        <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-2"></i>
+        <p class="text-sm font-bold" data-i18n="emptyTitle">Tidak ada barang yang cocok</p>
+        <button type="button" onclick="resetFeedFilters()" class="mt-3 px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold" data-i18n="resetFilters">Reset Filter</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: LIVE PROOF STUDIO ==================== -->
+    <section id="view-studio" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Challenge Code -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3 border-emerald-500/30">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-400" data-i18n="studioCodeLabel">Kode Tantangan Global</p>
+                <p id="studio-code" class="font-mono text-3xl font-extrabold tracking-widest mt-0.5">TRV-0000</p>
+              </div>
+              <button type="button" onclick="randomizeStudioCode()" class="glass-input inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold hover:border-emerald-400/60 transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="studioNewCode">Acak Kode</span>
+              </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-slate-500/20 font-mono text-[11px]">
+              <div class="glass-input px-3 py-2 rounded-xl"><span class="text-slate-400 block text-[10px]">UTC STANDARD</span><span id="clock-utc" class="text-cyan-400 font-bold">...</span></div>
+              <div class="glass-input px-3 py-2 rounded-xl"><span class="text-slate-400 block text-[10px]">LOCAL / WIB</span><span id="clock-local" class="text-emerald-400 font-bold">...</span></div>
+            </div>
+          </div>
+
+          <!-- Capture Source -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold" data-i18n="studioStep1">1. Ambil Foto Bukti</h2>
+              <span id="studio-source-badge" class="px-2.5 py-0.5 rounded-full bg-slate-500/20 text-slate-400 text-[11px] font-bold">-</span>
+            </div>
+
+            <input type="file" id="studio-cam-input" accept="image/*" capture="environment" class="hidden" onchange="handleStudioFile(event, 'live')" />
+            <input type="file" id="studio-gal-input" accept="image/*" class="hidden" onchange="handleStudioFile(event, 'gallery')" />
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <button type="button" onclick="document.getElementById('studio-cam-input').click()" class="py-2.5 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> <span data-i18n="btnRearCam">Kamera HP</span>
+              </button>
+              <button type="button" onclick="openWebcamModal()" class="glass-input py-2.5 px-2 rounded-xl hover:border-cyan-400/60 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="video" class="w-3.5 h-3.5 text-cyan-400"></i> <span data-i18n="btnWebcam">Webcam</span>
+              </button>
+              <button type="button" onclick="document.getElementById('studio-gal-input').click()" class="glass-input py-2.5 px-2 rounded-xl hover:border-amber-400/60 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="image" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="btnGallery">Galeri</span>
+              </button>
+              <button type="button" onclick="loadStudioDemo()" class="glass-input py-2.5 px-2 rounded-xl hover:border-indigo-400/60 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i> <span data-i18n="btnDemo">Foto Demo</span>
+              </button>
+            </div>
+
+            <div id="studio-preview-wrap" class="hidden space-y-2.5">
+              <div class="relative rounded-xl overflow-hidden border border-slate-500/30 bg-slate-950/60">
+                <img id="studio-preview-img" src="" alt="Preview" class="w-full max-h-56 object-contain mx-auto" />
+                <button type="button" onclick="clearStudioPhoto()" class="absolute top-2 right-2 px-2.5 py-1 rounded-lg bg-slate-900/80 text-white text-xs font-bold">✕</button>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-950/85 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] break-all space-y-1.5">
+                <div class="flex items-center justify-between text-[10px] text-slate-400">
+                  <span>REAL CLIENT-SIDE SHA-256 FINGERPRINT</span>
+                  <span id="sha-status-tag" class="text-emerald-400 font-bold">VERIFIED</span>
+                </div>
+                <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden">
+                  <div id="sha-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 transition-all duration-500" style="width: 100%"></div>
+                </div>
+                <span id="studio-sha-display">Computing...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item Form -->
+          <div class="glass-panel rounded-2xl p-5 space-y-3.5">
+            <h2 class="text-sm font-extrabold" data-i18n="studioStep2">2. Detail Barang &amp; Kondisi Jujur</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1" data-i18n="lblItemTitle">Nama Barang *</label>
+                <input type="text" id="st-title" maxlength="65" placeholder="e.g. Sony WH-1000XM5 Silver Fullset" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="lblCategory">Kategori</label>
+                <select id="st-category" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                  <option value="Gadget" class="bg-slate-900 text-white">Gadget</option>
+                  <option value="Laptop" class="bg-slate-900 text-white">Laptop</option>
+                  <option value="Kamera" class="bg-slate-900 text-white">Kamera</option>
+                  <option value="Audio" class="bg-slate-900 text-white">Audio</option>
+                  <option value="Otomotif" class="bg-slate-900 text-white">Otomotif</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1"><span data-i18n="lblPrice">Harga</span> (<span id="st-curr-label">IDR</span>) *</label>
+                <input type="number" id="st-price" min="0" step="any" placeholder="3500000" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="lblRegion">Negara / Wilayah</label>
+                <select id="st-region" class="glass-input w-full rounded-xl px-3 py-2 text-sm">
+                  <option value="Indonesia" class="bg-slate-900 text-white">🇮🇩 Indonesia</option>
+                  <option value="Singapore" class="bg-slate-900 text-white">🇸🇬 Singapore</option>
+                  <option value="Japan" class="bg-slate-900 text-white">🇯🇵 Japan</option>
+                  <option value="UK" class="bg-slate-900 text-white">🇬🇧 United Kingdom</option>
+                  <option value="USA" class="bg-slate-900 text-white">🇺🇸 United States</option>
+                  <option value="EU" class="bg-slate-900 text-white">🇪🇺 European Union</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="lblCity">Kota (Tanpa Alamat Rumah) *</label>
+                <input type="text" id="st-city" maxlength="40" placeholder="e.g. Pacitan / Jakarta / Tokyo" class="glass-input w-full rounded-xl px-3 py-2 text-sm" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-bold mb-1" data-i18n="lblDefects">Catatan Minus Jujur</label>
+                <textarea id="st-defects" rows="2" maxlength="160" placeholder="Lecet pemakaian wajar, baterai 88%, fungsi 100% normal." class="glass-input w-full rounded-xl px-3 py-2 text-sm resize-none"></textarea>
+              </div>
+            </div>
+
+            <!-- Optional Boost Sorotan Toggle -->
+            <label class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-amber-500/10 border border-amber-400/35 cursor-pointer">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg boost-badge text-slate-950 flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-4 h-4 fill-slate-950"></i></span>
+                <div>
+                  <p class="text-xs font-extrabold text-amber-400" data-i18n="stBoostTitle">Aktifkan Boost Sorotan (Preview)</p>
+                  <p class="text-[11px] text-slate-400" data-i18n="stBoostDesc">Sematkan lencana emas BOOSTED &amp; tampil di urutan teratas.</p>
+                </div>
+              </div>
+              <input type="checkbox" id="st-boost-toggle" class="w-4 h-4 accent-amber-400 shrink-0" />
+            </label>
+
+            <div id="studio-error" class="hidden p-3 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-bold"></div>
+
+            <button type="button" onclick="renderStudioCard()"
+              class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+              <span data-i18n="btnRenderCard">Generate Kartu Bukti PNG (900×1150)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Rendered PNG Card -->
+        <div class="lg:col-span-5 glass-panel rounded-2xl p-5 space-y-4 sticky top-32">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold" data-i18n="studioPreviewTitle">Pratinjau Kartu Verifikasi</h2>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold">900×1150 PNG</span>
+          </div>
+
+          <div id="studio-card-placeholder" class="aspect-[900/1150] rounded-xl border-2 border-dashed border-slate-500/30 bg-slate-950/20 flex flex-col items-center justify-center text-center p-6 text-slate-400">
+            <i data-lucide="file-badge" class="w-12 h-12 mb-2 opacity-60"></i>
+            <p class="text-xs font-semibold" data-i18n="studioPlaceholder">Kartu PNG berkode unik &amp; hash SHA-256 akan tampil di sini.</p>
+          </div>
+
+          <img id="studio-card-output" src="" alt="Rendered Truvo Card" class="hidden w-full rounded-xl border border-slate-500/30 shadow-xl" />
+
+          <div id="studio-actions" class="hidden space-y-2.5">
+            <button type="button" onclick="publishStudioListing()"
+              class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-lg transition">
+              <i data-lucide="globe" class="w-4 h-4"></i> <span data-i18n="btnPublishGlobal">Publikasikan ke Etalase Global</span>
+            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="downloadStudioPNG()" class="glass-input py-2.5 px-3 rounded-xl hover:border-emerald-400/60 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i> <span data-i18n="btnDownloadPng">Unduh PNG</span>
+              </button>
+              <button type="button" onclick="shareStudioProof()" class="glass-input py-2.5 px-3 rounded-xl hover:border-cyan-400/60 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5 text-cyan-400"></i> <span data-i18n="btnShareProof">Bagikan / Salin</span>
+              </button>
+            </div>
+          </div>
+          <canvas id="studio-canvas" width="900" height="1150" class="hidden"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HONEST PROOF INSPECTOR (LASER SCAN) ==================== -->
+    <section id="view-inspector" class="hidden space-y-6">
+      <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="pb-4 border-b border-slate-500/20">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400 border border-cyan-400/30 text-[11px] font-extrabold">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i> 100% Real Local Metadata (Zero Fake AI)
+          </span>
+          <h2 class="text-xl font-extrabold mt-1.5" data-i18n="inspTitle">Honest Proof &amp; Metadata Inspector</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-0.5" data-i18n="inspSubtitle">Hitung hash SHA-256 asli, dimensi piksel, ukuran file, MIME type, dan selisih waktu modifikasi file secara jujur langsung di browser Anda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <label class="cursor-pointer p-5 rounded-2xl border-2 border-dashed border-emerald-400/40 bg-emerald-500/5 hover:bg-emerald-500/10 transition flex items-center gap-3.5">
+            <i data-lucide="upload-cloud" class="w-8 h-8 text-emerald-400 shrink-0"></i>
+            <div>
+              <p class="text-sm font-extrabold" data-i18n="inspUpload">Unggah Foto untuk Diperiksa</p>
+              <p class="text-xs text-slate-400">JPG, PNG, WebP (100% Lokal di Perangkat)</p>
+            </div>
+            <input type="file" accept="image/*" class="hidden" onchange="inspectUploadedFile(event)" />
+          </label>
+
+          <div class="glass-input p-4 rounded-2xl space-y-2">
+            <label class="block text-xs font-extrabold text-cyan-400" data-i18n="inspCompareLbl">Cocokkan dengan Hash SHA-256 Truvo (Opsional)</label>
+            <input type="text" id="insp-compare-input" oninput="compareInspectorHash()" placeholder="Tempel hash SHA-256 di sini..."
+              class="w-full bg-transparent border-b border-slate-500/40 py-1.5 font-mono text-xs outline-none focus:border-cyan-400" />
+            <p id="insp-compare-status" class="text-[11px] font-bold text-slate-400"></p>
+          </div>
+        </div>
+
+        <div id="insp-results" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+          <div class="lg:col-span-5 space-y-3">
+            <div class="relative rounded-xl overflow-hidden border border-cyan-500/30 bg-slate-950/80 aspect-[4/3] flex items-center justify-center">
+              <img id="insp-img" src="" alt="Inspected" class="max-w-full max-h-full object-contain" />
+              <!-- Animated Cyan Laser Scan Overlay -->
+              <div id="insp-laser" class="scan-beam"></div>
+            </div>
+            <div id="insp-verdict-box" class="p-3.5 rounded-xl border text-xs font-bold"></div>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <div class="glass-input rounded-xl p-4 space-y-3">
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-2.5 rounded-lg bg-slate-950/30 border border-slate-500/20"><span class="text-[10px] text-slate-400 block">FILE SIZE</span><strong id="insp-size" class="font-mono">-</strong></div>
+                <div class="p-2.5 rounded-lg bg-slate-950/30 border border-slate-500/20"><span class="text-[10px] text-slate-400 block">DIMENSIONS</span><strong id="insp-dims" class="font-mono">-</strong></div>
+                <div class="p-2.5 rounded-lg bg-slate-950/30 border border-slate-500/20"><span class="text-[10px] text-slate-400 block">MIME TYPE</span><strong id="insp-mime" class="font-mono">-</strong></div>
+                <div class="p-2.5 rounded-lg bg-slate-950/30 border border-slate-500/20 sm:col-span-3"><span class="text-[10px] text-slate-400 block">LAST MODIFIED DELTA</span><strong id="insp-delta" class="font-mono">-</strong></div>
+              </div>
+              <div class="p-3 rounded-lg bg-slate-950/85 border border-cyan-500/30 text-cyan-300 font-mono text-[11px] break-all">
+                <span class="text-slate-400 block text-[10px]">ACTUAL SHA-256 FILE DIGEST:</span>
+                <span id="insp-sha">-</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: TRUVO PRO & BOOST MONETIZATION (NON-ESCROW) ==================== -->
+    <section id="view-pro" class="hidden space-y-6">
+      <div class="glass-panel rounded-3xl p-6 sm:p-8 text-center space-y-2.5 border-amber-400/30">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full boost-badge text-slate-950 text-xs font-extrabold">
+          <i data-lucide="zap" class="w-3.5 h-3.5 fill-slate-950"></i> Non-Escrow Service Plans
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" data-i18n="proTitle">Tingkatkan Penjualan dengan Truvo Pro &amp; Boost</h2>
+        <p class="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed" data-i18n="proSub">
+          Model pendapatan bersih &amp; legal: biaya iklan sorotan dan langganan fitur toko Pro tanpa pernah menahan dana transaksi pembeli.
+        </p>
+      </div>
+
+      <!-- 3 Animated Pricing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Plan 1: Starter Free -->
+        <div class="glass-panel glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-500/20 text-slate-300 text-xs font-extrabold" data-i18n="plan1Badge">STARTER</span>
+            <h3 class="text-xl font-extrabold" data-i18n="plan1Name">Gratis Selamanya</h3>
+            <p id="price-starter" class="text-3xl font-extrabold text-emerald-400 font-mono">Rp 0</p>
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span data-i18n="p1f1">Kartu Bukti Live SHA-256 tanpa batas</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span data-i18n="p1f2">Publikasi standar ke Marketplace Global</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0"></i> <span data-i18n="p1f3">Akses penuh Honest Proof Inspector</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="switchMainTab('studio')"
+            class="glass-input w-full py-3 rounded-xl hover:border-emerald-400/60 text-xs font-extrabold transition" data-i18n="plan1Btn">Mulai Gratis Sekarang</button>
+        </div>
+
+        <!-- Plan 2: Boost Listing 7 Hari -->
+        <div class="glass-panel glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 border-2 border-amber-400/50 relative overflow-hidden">
+          <div class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full boost-badge text-slate-950 text-[10px] font-extrabold">POPULER</div>
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-400 text-xs font-extrabold">BOOST LISTING</span>
+            <h3 class="text-xl font-extrabold" data-i18n="plan2Name">Boost Sorotan 7 Hari</h3>
+            <p class="text-3xl font-extrabold text-amber-400 font-mono"><span id="price-boost">Rp 15.000</span> <span class="text-xs text-slate-400 font-sans font-semibold" data-i18n="perListing">/ barang</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> <span data-i18n="p2f1">Disematkan di urutan teratas Marketplace</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> <span data-i18n="p2f2">Lencana animasi emas-emerald BOOSTED</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-amber-400 shrink-0"></i> <span data-i18n="p2f3">Estimasi visibilitas 5x lebih cepat laku</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openCheckoutModal('boost')"
+            class="w-full py-3 rounded-xl boost-badge text-slate-950 text-xs font-extrabold shadow-lg transition hover:scale-[1.02] active:scale-95" data-i18n="plan2Btn">Pilih Boost 7 Hari</button>
+        </div>
+
+        <!-- Plan 3: Truvo Pro Seller -->
+        <div class="glass-panel glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5 border border-cyan-400/40">
+          <div class="space-y-3">
+            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-400 text-xs font-extrabold">PRO SELLER</span>
+            <h3 class="text-xl font-extrabold" data-i18n="plan3Name">Truvo Pro Store</h3>
+            <p class="text-3xl font-extrabold text-cyan-400 font-mono"><span id="price-pro">Rp 49.000</span> <span class="text-xs text-slate-400 font-sans font-semibold" data-i18n="perMonth">/ bulan</span></p>
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-2">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> <span data-i18n="p3f1">Lencana Verified Pro Store + Handle kustom (truvo.app/@toko)</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> <span data-i18n="p3f2">Unlimited Boosted Badges &amp; prioritas pencarian</span></li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-cyan-400 shrink-0"></i> <span data-i18n="p3f3">Analitik klik WA/Telegram &amp; performa barang</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="openCheckoutModal('pro')"
+            class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-slate-950 text-xs font-extrabold shadow-lg transition active:scale-95" data-i18n="plan3Btn">Upgrade ke Pro Seller</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: GLOBAL LEGAL & COMPLIANCE HUB ==================== -->
+    <section id="view-legal" class="hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-6 border-emerald-500/30">
+        <h2 class="text-xl font-extrabold" data-i18n="legalTitle">Global Legal, Privacy &amp; Compliance Hub</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-1 max-w-3xl leading-relaxed" data-i18n="legalSubtitle">
+          Truvo Global dirancang dengan prinsip Privacy-by-Design agar aman digunakan lintas negara tanpa melanggar regulasi perlindungan data maupun sistem pembayaran.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2 text-emerald-400 font-extrabold text-sm"><i data-lucide="lock" class="w-5 h-5"></i> <span>GDPR (EU), CCPA (US) &amp; UU PDP (Indonesia)</span></div>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="legalP1">Pemrosesan foto, hash SHA-256, dan kartu PNG berjalan 100% lokal di browser pengguna. Kami tidak pernah meminta KTP atau alamat rumah.</p>
+        </div>
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <div class="flex items-center gap-2 text-cyan-400 font-extrabold text-sm"><i data-lucide="landmark" class="w-5 h-5"></i> <span data-i18n="legalP2Title">Kebijakan Ketat Non-Escrow</span></div>
+          <p class="text-xs text-slate-400 leading-relaxed" data-i18n="legalP2">Truvo bukan bank atau rekening bersama (rekber). Biaya Boost &amp; Pro murni biaya layanan iklan/langganan perangkat lunak, tidak pernah menahan dana jual-beli.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: PROFILE & FAVORITES ==================== -->
+    <section id="view-profile" class="hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div id="prof-avatar" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-extrabold text-lg flex items-center justify-center">U</div>
+          <div>
+            <h2 id="prof-name" class="text-base font-extrabold">User</h2>
+            <p id="prof-email" class="text-xs text-slate-400">user@truvo.global</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="ptab-listings" onclick="renderProfileView('listings')" class="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Barang Saya</button>
+          <button type="button" id="ptab-favorites" onclick="renderProfileView('favorites')" class="glass-input px-3.5 py-2 rounded-xl text-xs font-bold">Favorit Tersimpan</button>
+        </div>
+      </div>
+      <div id="profile-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER WITH BRAND KIT & GIF PREVIEWER ==================== -->
+  <footer class="glass-strong py-5 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <div class="living-logo-wrap w-7 h-7 shrink-0">
+          <svg class="w-7 h-7" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/>
+            <path d="M18 27 L29 35 L29 66 L18 76 Z" fill="#0F766E"/>
+            <path d="M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 35 Z" fill="#0F766E"/>
+            <path d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/>
+            <path d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0D9488"/>
+            <path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/>
+            <path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/>
+          </svg>
+        </div>
+        <p><strong class="text-emerald-400">Truvo Global</strong> &bull; Verified Recommerce &amp; Circular Economy</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-2">
+        <button type="button" onclick="replaySplash()" class="glass-input inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:border-cyan-400/60 text-[11px] font-bold transition">
+          <i data-lucide="play" class="w-3.5 h-3.5 text-cyan-400"></i> <span>Replay Intro</span>
+        </button>
+        <button type="button" onclick="document.getElementById('custom-gif-input').click()" class="glass-input inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:border-amber-400/60 text-[11px] font-bold transition">
+          <i data-lucide="image-plus" class="w-3.5 h-3.5 text-amber-400"></i> <span>Ganti/Preview GIF Logo</span>
+        </button>
+        <button type="button" onclick="downloadTruvoLogoSVG()" class="glass-input inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:border-emerald-400/60 text-[11px] font-bold transition">
+          <i data-lucide="download" class="w-3.5 h-3.5 text-emerald-400"></i> <span>Unduh Logo SVG</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SPLIT-SCREEN LOGIN & REGISTER MODAL ==================== -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="modal-in glass-panel rounded-3xl max-w-4xl w-full overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl my-auto">
+      <!-- Left Visual Panel with Orbiting Verification Rings -->
+      <div class="hidden lg:flex lg:col-span-5 relative p-8 flex-col justify-between bg-gradient-to-br from-emerald-950/90 via-slate-900/95 to-indigo-950/90 text-white border-r border-white/10 overflow-hidden">
+        <div class="relative z-10 flex flex-col items-center text-center my-auto space-y-5">
+          <div class="relative w-36 h-36 flex items-center justify-center">
+            <div class="orbit-ring-1 absolute inset-0 rounded-full border border-dashed border-emerald-400/50"></div>
+            <div class="orbit-ring-2 absolute inset-3 rounded-full border border-cyan-400/40"></div>
+            <div class="living-logo-wrap w-20 h-20">
+              <svg class="w-20 h-20" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/>
+                <path d="M18 27 L29 35 L29 66 L18 76 Z" fill="#0F766E"/>
+                <path d="M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 35 Z" fill="#0F766E"/>
+                <path d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/>
+                <path d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0D9488"/>
+                <path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/>
+                <path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/>
+              </svg>
+            </div>
+          </div>
+          <div>
+            <p class="text-xl font-extrabold">Truvo <span class="text-emerald-400">Global</span></p>
+            <p class="text-xs text-slate-300 mt-1">Identitas Jujur, Transaksi Tenang Tanpa KTP.</p>
+          </div>
+          <div class="flex flex-wrap justify-center gap-2 text-[10px] font-bold">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">SHA-256 Live</span>
+            <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/30 text-cyan-300">Zero-Escrow</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Form Panel -->
+      <div class="lg:col-span-7 p-6 sm:p-8 space-y-5 relative">
+        <button type="button" onclick="closeAuthModal()" class="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/10 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+
+        <div class="glass-input p-1 rounded-2xl grid grid-cols-2 gap-1 max-w-xs">
+          <button type="button" id="auth-tab-login" onclick="setAuthMode('login')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950">Masuk</button>
+          <button type="button" id="auth-tab-register" onclick="setAuthMode('register')" class="py-2 rounded-xl text-xs font-bold text-slate-400">Daftar Baru</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="handleOAuthLogin('google')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-xs shadow transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            Google
+          </button>
+          <button type="button" onclick="handleOAuthLogin('facebook')" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-[#1877F2] hover:bg-[#166fe5] text-white font-bold text-xs shadow transition">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </button>
+        </div>
+
+        <form onsubmit="handleEmailAuthSubmit(event)" class="space-y-3.5">
+          <div id="auth-name-field" class="hidden">
+            <label class="block text-xs font-bold mb-1">Nama Lengkap</label>
+            <input type="text" id="auth-name" placeholder="Budi Santoso" class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Email</label>
+            <input type="email" id="auth-email" required placeholder="nama@email.com" class="glass-input w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Password</label>
+            <div class="relative">
+              <input type="password" id="auth-password" required minlength="6" oninput="updatePasswordStrength(this.value)" placeholder="••••••••" class="glass-input w-full pl-3.5 pr-10 py-2 rounded-xl text-sm" />
+              <button type="button" onclick="togglePasswordVis()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"><i id="eye-pw" data-lucide="eye" class="w-4 h-4"></i></button>
+            </div>
+            <div id="pw-strength-wrap" class="hidden mt-1.5">
+              <div class="w-full h-1.5 bg-slate-700/40 rounded-full overflow-hidden"><div id="pw-strength-bar" class="h-full w-0 bg-rose-500 transition-all"></div></div>
+            </div>
+          </div>
+          <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm shadow-lg transition">Masuk Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT PREVIEW MODAL (NON-ESCROW FEE) ==================== -->
+  <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-in glass-panel rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl border-amber-400/40">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-1 rounded-full boost-badge text-slate-950 text-[10px] font-extrabold">NON-ESCROW SERVICE FEE</span>
+        <button type="button" onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div>
+        <h3 id="ck-plan-title" class="text-lg font-extrabold">Boost Sorotan 7 Hari</h3>
+        <p id="ck-plan-price" class="text-2xl font-extrabold text-emerald-400 font-mono mt-1">Rp 15.000</p>
+        <p class="text-[11px] text-slate-400 mt-1">Biaya iklan/langganan fitur Truvo saja. Truvo tidak pernah menahan dana jual-beli antara pembeli dan penjual.</p>
+      </div>
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-slate-300">Metode Pembayaran (Preview Demo):</p>
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" onclick="selectPayMethod(this)" class="pay-opt py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-300">QRIS</button>
+          <button type="button" onclick="selectPayMethod(this)" class="pay-opt glass-input py-2.5 rounded-xl">E-Wallet</button>
+          <button type="button" onclick="selectPayMethod(this)" class="pay-opt glass-input py-2.5 rounded-xl">Card</button>
+        </div>
+      </div>
+      <button type="button" onclick="confirmCheckoutDemo()"
+        class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold text-sm shadow-lg transition">
+        Konfirmasi Aktivasi (Preview)
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="modal-in glass-panel rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl my-auto max-h-[92vh] flex flex-col">
+      <div class="px-5 py-3.5 border-b border-slate-500/20 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-extrabold">LIVE PROOF</span>
+          <span id="md-code" class="font-mono text-xs font-bold text-cyan-400">TRV-0000</span>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="relative rounded-2xl overflow-hidden bg-slate-950 aspect-[16/10]">
+          <img id="md-img" src="" alt="Product" class="w-full h-full object-cover" />
+          <span id="md-time-badge" class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-lg bg-slate-950/80 text-emerald-300 font-mono text-[10px] font-bold"></span>
+        </div>
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 id="md-title" class="text-lg sm:text-xl font-extrabold"></h3>
+            <p id="md-price" class="text-xl font-extrabold text-emerald-400 mt-0.5"></p>
+            <p id="md-location" class="text-xs text-slate-400 mt-1"></p>
+          </div>
+          <div class="bg-slate-950/85 border border-cyan-500/30 px-3 py-2 rounded-xl font-mono text-[10px]">
+            <span class="text-slate-400 block">SHA-256 FINGERPRINT</span>
+            <span id="md-sha" class="text-cyan-300 font-bold"></span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
+          <p class="text-xs font-extrabold text-amber-400 mb-1">Catatan Kondisi &amp; Minus Jujur</p>
+          <p id="md-defects" class="text-xs text-slate-300 leading-relaxed"></p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <button type="button" onclick="openSafeTradeWA()" class="py-2.5 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </button>
+          <button type="button" onclick="openSafeTradeTG()" class="py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5">
+            <i data-lucide="send" class="w-4 h-4"></i> Telegram
+          </button>
+          <button type="button" onclick="copySafeTradeMsg()" class="glass-input py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-4 h-4 text-emerald-400"></i> Salin Pesan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIVE WEBCAM MODAL (ANIMATED RETICLE) ==================== -->
+  <div id="webcam-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="modal-in glass-panel rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="relative bg-black">
+        <video id="webcam-video" autoplay playsinline class="w-full max-h-80 object-cover"></video>
+        <!-- Animated Viewfinder Reticle & LIVE Indicator -->
+        <div class="pointer-events-none absolute inset-6 border-2 border-emerald-400/50 rounded-2xl">
+          <div class="scan-beam"></div>
+        </div>
+        <div class="absolute top-3 left-3 bg-slate-950/80 border border-emerald-400/50 text-emerald-300 font-mono text-xs font-extrabold px-3 py-1.5 rounded-lg flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> LIVE &bull; <span id="webcam-hud-code">TRV-0000</span>
+        </div>
+      </div>
+      <div class="p-4 flex items-center gap-3">
+        <button type="button" onclick="captureWebcamFrame()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">Jepret Foto</button>
+        <button type="button" onclick="closeWebcamModal()" class="glass-input px-4 py-2.5 rounded-xl font-bold text-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    window.FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#060b16"/><text x="300" y="220" font-family="sans-serif" font-size="22" font-weight="bold" fill="#10b981" text-anchor="middle">TRUVO GLOBAL</text><text x="300" y="248" font-family="sans-serif" font-size="13" fill="#94a3b8" text-anchor="middle">Verified Secondhand Proof</text></svg>`
+    );
+
+    const CURRENCY_RATES = {
+      USD: { rate: 1, locale: 'en-US', code: 'USD', boost: 1.5, pro: 4.99 },
+      IDR: { rate: 16200, locale: 'id-ID', code: 'IDR', boost: 15000, pro: 49000 },
+      EUR: { rate: 0.92, locale: 'de-DE', code: 'EUR', boost: 1.4, pro: 4.5 },
+      SGD: { rate: 1.34, locale: 'en-SG', code: 'SGD', boost: 2.0, pro: 6.5 },
+      GBP: { rate: 0.79, locale: 'en-GB', code: 'GBP', boost: 1.2, pro: 3.99 },
+    };
+
+    const I18N = {
+      id: {
+        brandSub: 'Recommerce Terverifikasi', searchPlaceholder: 'Cari iPhone, MacBook, Kamera, Kota, atau kode TRV...',
+        navProBtn: 'Truvo Pro / Boost', navLoginBtn: 'Masuk', ddProfile: 'Profil & Barang Saya', ddFavorites: 'Favorit Tersimpan', ddSignOut: 'Keluar',
+        tabFeed: 'Marketplace', tabStudio: 'Live Proof Studio', tabInspector: 'Proof Inspector', tabPro: 'Truvo Pro & Boost', tabLegal: 'Hukum & Privasi',
+        heroCtaPrimary: 'Mulai Verifikasi Barang', heroCtaPro: 'Lihat Paket Boost & Pro',
+        statProofs: 'Bukti SHA-256', statLocal: 'Privasi Lokal', statCities: 'Kota & Negara',
+        filterRegion: 'Wilayah:', filterCategory: 'Kategori:', emptyTitle: 'Tidak ada barang yang cocok', resetFilters: 'Reset Filter',
+        studioCodeLabel: 'Kode Tantangan Global', studioNewCode: 'Acak Kode', studioStep1: '1. Ambil Foto Bukti',
+        btnRearCam: 'Kamera HP', btnWebcam: 'Webcam', btnGallery: 'Galeri', btnDemo: 'Foto Demo',
+        studioStep2: '2. Detail Barang & Kondisi Jujur', lblItemTitle: 'Nama Barang *', lblCategory: 'Kategori', lblPrice: 'Harga',
+        lblRegion: 'Negara / Wilayah', lblCity: 'Kota (Tanpa Alamat Rumah) *', lblDefects: 'Catatan Minus Jujur',
+        stBoostTitle: 'Aktifkan Boost Sorotan (Preview)', stBoostDesc: 'Sematkan lencana emas BOOSTED & tampil di urutan teratas.',
+        btnRenderCard: 'Generate Kartu Bukti PNG (900×1150)', studioPreviewTitle: 'Pratinjau Kartu Verifikasi',
+        studioPlaceholder: 'Kartu PNG berkode unik & hash SHA-256 akan tampil di sini.', btnPublishGlobal: 'Publikasikan ke Etalase Global',
+        btnDownloadPng: 'Unduh PNG', btnShareProof: 'Bagikan / Salin',
+        inspTitle: 'Honest Proof & Metadata Inspector', inspSubtitle: 'Hitung hash SHA-256 asli, dimensi piksel, ukuran file, MIME type, dan selisih waktu file secara jujur.',
+        inspUpload: 'Unggah Foto untuk Diperiksa', inspCompareLbl: 'Cocokkan dengan Hash SHA-256 Truvo (Opsional)',
+        proTitle: 'Tingkatkan Penjualan dengan Truvo Pro & Boost', proSub: 'Model pendapatan bersih & legal: biaya iklan sorotan dan langganan fitur toko Pro tanpa pernah menahan dana transaksi pembeli.',
+        plan1Badge: 'STARTER', plan1Name: 'Gratis Selamanya', plan1Btn: 'Mulai Gratis Sekarang',
+        p1f1: 'Kartu Bukti Live SHA-256 tanpa batas', p1f2: 'Publikasi standar ke Marketplace Global', p1f3: 'Akses penuh Honest Proof Inspector',
+        plan2Name: 'Boost Sorotan 7 Hari', perListing: '/ barang', plan2Btn: 'Pilih Boost 7 Hari',
+        p2f1: 'Disematkan di urutan teratas Marketplace', p2f2: 'Lencana animasi emas-emerald BOOSTED', p2f3: 'Estimasi visibilitas 5x lebih cepat laku',
+        plan3Name: 'Truvo Pro Store', perMonth: '/ bulan', plan3Btn: 'Upgrade ke Pro Seller',
+        p3f1: 'Lencana Verified Pro Store + Handle kustom (truvo.app/@toko)', p3f2: 'Unlimited Boosted Badges & prioritas pencarian', p3f3: 'Analitik klik WA/Telegram & performa barang',
+        legalTitle: 'Pusat Hukum, Privasi & Kepatuhan Global', legalSubtitle: 'Truvo Global dirancang dengan prinsip Privacy-by-Design agar aman digunakan lintas negara.',
+        legalP1: 'Pemrosesan foto, hash SHA-256, dan kartu PNG berjalan 100% lokal di browser pengguna. Kami tidak pernah meminta KTP atau alamat rumah.',
+        legalP2Title: 'Kebijakan Ketat Non-Escrow', legalP2: 'Truvo bukan bank atau rekening bersama (rekber). Biaya Boost & Pro murni biaya layanan iklan/langganan perangkat lunak.',
+        heroSlides: [
+          { badge: 'Live-Capture Proof + SHA-256 Stamp', title: 'Pasar Barang Bekas Global 100% Real, Tanpa Foto Comotan', desc: 'Setiap barang dilengkapi kode tantangan kamera langsung, stempel waktu UTC, dan sidik jari kriptografi SHA-256 asli.' },
+          { badge: 'Boost Listing & Truvo Pro Seller', title: 'Jual Lebih Cepat dengan Lencana Boosted Tanpa Risiko Rekber', desc: 'Monetisasi bersih berbasis sorotan etalase dan toko Pro terverifikasi — dana transaksi tetap 100% langsung antar pengguna.' },
+          { badge: 'Ekonomi Sirkular untuk Bumi', title: 'Barang Bekas Terverifikasi Membantu Menyelamatkan Bumi', desc: 'Memperpanjang usia pakai gadget & kamera berkualitas menekan limbah elektronik dan emisi karbon global.' }
+        ]
+      },
+      en: {
+        brandSub: 'Verified Recommerce', searchPlaceholder: 'Search iPhone, MacBook, Camera, City, or TRV code...',
+        navProBtn: 'Truvo Pro / Boost', navLoginBtn: 'Sign In', ddProfile: 'My Profile & Listings', ddFavorites: 'Saved Watchlist', ddSignOut: 'Sign Out',
+        tabFeed: 'Marketplace', tabStudio: 'Live Proof Studio', tabInspector: 'Proof Inspector', tabPro: 'Truvo Pro & Boost', tabLegal: 'Legal & Privacy',
+        heroCtaPrimary: 'Start Verifying Item', heroCtaPro: 'View Boost & Pro Plans',
+        statProofs: 'SHA-256 Proofs', statLocal: 'Local Privacy', statCities: 'Cities & Regions',
+        filterRegion: 'Region:', filterCategory: 'Category:', emptyTitle: 'No matching listings found', resetFilters: 'Reset Filters',
+        studioCodeLabel: 'Global Challenge Code', studioNewCode: 'New Code', studioStep1: '1. Capture Proof Photo',
+        btnRearCam: 'Rear Camera', btnWebcam: 'Webcam', btnGallery: 'Gallery', btnDemo: 'Demo Photo',
+        studioStep2: '2. Item Details & Honest Condition', lblItemTitle: 'Item Title *', lblCategory: 'Category', lblPrice: 'Price',
+        lblRegion: 'Country / Region', lblCity: 'City (No Home Address) *', lblDefects: 'Honest Defect Notes',
+        stBoostTitle: 'Enable Boost Spotlight (Preview)', stBoostDesc: 'Pin at the top of the marketplace with an animated gold-emerald BOOSTED badge.',
+        btnRenderCard: 'Generate PNG Proof Card (900×1150)', studioPreviewTitle: 'Verification Card Preview',
+        studioPlaceholder: 'Your 900×1150 PNG card with unique code & SHA-256 hash will appear here.', btnPublishGlobal: 'Publish to Global Feed',
+        btnDownloadPng: 'Download PNG', btnShareProof: 'Share / Copy',
+        inspTitle: 'Honest Proof & Metadata Inspector', inspSubtitle: 'Compute actual SHA-256 hash, pixel dimensions, file size, MIME type, and timestamp delta locally in your browser.',
+        inspUpload: 'Drop or Upload Image to Inspect', inspCompareLbl: 'Verify Against Truvo SHA-256 Hash (Optional)',
+        proTitle: 'Sell Faster with Truvo Pro & Boost', proSub: 'Clean, compliant non-escrow revenue: spotlight ads and Pro Store subscriptions without ever holding buyer funds.',
+        plan1Badge: 'STARTER', plan1Name: 'Free Forever', plan1Btn: 'Start Free Now',
+        p1f1: 'Unlimited Live Proof SHA-256 cards', p1f2: 'Standard Global Marketplace publishing', p1f3: 'Full Honest Proof Inspector access',
+        plan2Name: '7-Day Boost Listing', perListing: '/ listing', plan2Btn: 'Choose 7-Day Boost',
+        p2f1: 'Pinned to the top of Marketplace', p2f2: 'Animated gold-emerald BOOSTED ribbon', p2f3: '5x visibility badge for faster deals',
+        plan3Name: 'Truvo Pro Store', perMonth: '/ month', plan3Btn: 'Upgrade to Pro Seller',
+        p3f1: 'Verified Pro Store badge + custom handle (truvo.app/@store)', p3f2: 'Unlimited Boosted badges & search priority', p3f3: 'Click analytics preview & priority listing',
+        legalTitle: 'Global Legal, Privacy & Compliance Hub', legalSubtitle: 'Built with Privacy-by-Design to operate safely worldwide.',
+        legalP1: 'Photo processing, SHA-256 hashing, and PNG rendering run 100% locally in your browser. Zero government IDs collected.',
+        legalP2Title: 'Strict Non-Escrow Policy', legalP2: 'Truvo is not a bank or escrow service. Boost & Pro fees are strictly software/advertising fees and never hold buyer funds.',
+        heroSlides: [
+          { badge: 'Live-Capture Proof + SHA-256 Stamp', title: 'Global Secondhand Marketplace — 100% Real, Zero Stock Photos', desc: 'Every listing carries a live camera challenge code, UTC timestamp, and real client-side SHA-256 cryptographic fingerprint.' },
+          { badge: 'Boost Listing & Truvo Pro Seller', title: 'Sell Faster with Boosted Badges — Zero Escrow Risk', desc: 'Clean, compliant spotlight & Pro Store monetization while transaction funds stay 100% direct between buyer and seller.' },
+          { badge: 'Circular Economy — Save the Planet', title: 'Verified Secondhand Extends Lifecycles & Cuts E-Waste', desc: 'Building trust in pre-owned electronics and gear reduces manufacturing emissions and keeps great hardware in circulation.' }
+        ]
+      }
+    };
+
+    const listings = [
+      { id: 1, title: 'iPhone 14 Pro 256GB Deep Purple — Boxed', category: 'Gadget', region: 'Indonesia', flag: '🇮🇩', city: 'Jakarta', priceUSD: 690, code: 'TRV-8492', shaShort: 'a9f4c81e...31e2', utcTime: '2026-12-23 14:20 UTC', sellerName: 'Raka Pratama', defects: 'Battery health 88%, micro hairline mark near port. Face ID & True Tone 100% normal.', image: 'https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: true },
+      { id: 2, title: 'MacBook Air M2 13" 16GB/512GB Midnight', category: 'Laptop', region: 'Singapore', flag: '🇸🇬', city: 'Singapore', priceUSD: 860, code: 'TRV-3109', shaShort: '7c2b90a4...9f11', utcTime: '2026-12-23 13:05 UTC', sellerName: 'Wei Lin', defects: 'Cycle count 68, clean display, slight shine on spacebar. Original MagSafe included.', image: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: true },
+      { id: 3, title: 'Sony A7 IV Mirrorless Body + 28-70mm Kit', category: 'Kamera', region: 'Japan', flag: '🇯🇵', city: 'Tokyo', priceUSD: 1750, code: 'TRV-9921', shaShort: 'e41d09bc...08a7', utcTime: '2026-12-23 11:40 UTC', sellerName: 'Kenji Sato', defects: 'Shutter count 4,820. Clean sensor, minor scuff on bottom tripod mount.', image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false },
+      { id: 4, title: 'Sony WH-1000XM5 Wireless ANC Headphones', category: 'Audio', region: 'UK', flag: '🇬🇧', city: 'London', priceUSD: 235, code: 'TRV-4418', shaShort: '5b8e11f0...72c4', utcTime: '2026-12-23 10:15 UTC', sellerName: 'Oliver Grant', defects: 'Light creasing on earpads, ANC & multipoint Bluetooth work flawlessly.', image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false },
+      { id: 5, title: 'Keychron Q1 Pro Mechanical Keyboard + Case', category: 'Laptop', region: 'USA', flag: '🇺🇸', city: 'Austin', priceUSD: 145, code: 'TRV-7204', shaShort: '91ab44d2...e501', utcTime: '2026-12-23 09:50 UTC', sellerName: 'Maya Chen', defects: 'Banana switches installed, tiny nick on aluminum corner, RGB working.', image: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false },
+      { id: 6, title: 'Vintage Fullface Moto Helmet + Clear Goggles', category: 'Otomotif', region: 'Indonesia', flag: '🇮🇩', city: 'Pacitan', priceUSD: 48, code: 'TRV-5502', shaShort: '3d09f7a1...b428', utcTime: '2026-12-23 08:30 UTC', sellerName: 'Dimas Arya', defects: 'Size L, freshly washed inner padding, faint surface scratch on rear shell.', image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false },
+      { id: 7, title: 'Apple Watch Ultra 1st Gen 49mm Titanium', category: 'Gadget', region: 'EU', flag: '🇪🇺', city: 'Berlin', priceUSD: 460, code: 'TRV-6651', shaShort: 'c02f88e3...19d5', utcTime: '2026-12-23 07:12 UTC', sellerName: 'Lukas Weber', defects: 'Sapphire glass spotless, battery 91%, slight wear on Alpine Loop strap.', image: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false },
+      { id: 8, title: 'Fujifilm X100V Compact Digital Camera Silver', category: 'Kamera', region: 'USA', flag: '🇺🇸', city: 'Seattle', priceUSD: 1290, code: 'TRV-2087', shaShort: 'f83a12c9...60e3', utcTime: '2026-12-23 05:45 UTC', sellerName: 'Elena Brooks', defects: 'Weather-sealing filter attached since day 1. Minor brassing near dial.', image: 'https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=700&q=80', isLive: true, boosted: false }
+    ];
+
+    const REGIONS = ['All', 'Indonesia', 'Singapore', 'Japan', 'UK', 'USA', 'EU'];
+    const CATEGORIES = ['Semua', 'Gadget', 'Laptop', 'Kamera', 'Audio', 'Otomotif'];
+
+    const appState = {
+      theme: 'dark', reducedMotion: false, lang: 'id', currency: 'IDR', activeTab: 'feed',
+      authMode: 'login', user: null, favorites: [], region: 'All', category: 'Semua',
+      heroIdx: 0, heroTimer: null, activeDetailItem: null,
+      studioCode: '', studioImg: null, studioSource: 'live', studioSha: '', studioRenderedUrl: null,
+      webcamStream: null, inspectedSha: '', selectedPlan: 'boost'
+    };
+
+    // ==================== INITIALIZATION ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      initSplashIntro();
+      initParticles();
+      animateCountUps();
+
+      try {
+        const savedUser = localStorage.getItem('truvo_user');
+        const savedFavs = localStorage.getItem('truvo_favorites');
+        if (savedFavs) { appState.favorites = JSON.parse(savedFavs); document.getElementById('dd-fav-count').textContent = appState.favorites.length; }
+        if (savedUser) setLoggedInUser(JSON.parse(savedUser));
+      } catch (e) {}
+
+      randomizeStudioCode();
+      applyTranslations();
+      updatePricingDisplays();
+      renderFilterPills();
+      renderMarketplace();
+      startHeroCarousel();
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      document.addEventListener('click', (e) => {
+        const menu = document.getElementById('nav-user-menu');
+        const dd = document.getElementById('profile-dropdown');
+        if (menu && dd && !menu.contains(e.target)) dd.classList.add('hidden');
+      });
+    });
+
+    // ==================== SPLASH INTRO & REPLAY ====================
+    let splashTimeout = null;
+    function initSplashIntro() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { dismissSplash(); return; }
+      clearTimeout(splashTimeout);
+      splashTimeout = setTimeout(dismissSplash, 1650);
+    }
+    function dismissSplash() {
+      clearTimeout(splashTimeout);
+      document.getElementById('splash-intro').classList.add('splash-hide');
+    }
+    function replaySplash() {
+      const el = document.getElementById('splash-intro');
+      el.classList.remove('splash-hide');
+      // Retrigger SVG animations cleanly
+      const svg = el.querySelector('svg');
+      const clone = svg.cloneNode(true);
+      svg.parentNode.replaceChild(clone, svg);
+      clearTimeout(splashTimeout);
+      splashTimeout = setTimeout(dismissSplash, 1650);
+    }
+
+    // ==================== FLOATING AURORA PARTICLES ====================
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        particles = Array.from({ length: 34 }, () => ({
+          x: Math.random() * w, y: Math.random() * h,
+          r: 1.2 + Math.random() * 2.2,
+          vx: (Math.random() - 0.5) * 0.35, vy: -0.15 - Math.random() * 0.35,
+          c: Math.random() > 0.5 ? '#10b981' : '#06b6d4'
+        }));
+      }
+      resize();
+      window.addEventListener('resize', resize);
+      function loop() {
+        if (!appState.reducedMotion) {
+          ctx.clearRect(0, 0, w, h);
+          particles.forEach((p) => {
+            p.x += p.vx; p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) p.x = w + 10;
+            if (p.x > w + 10) p.x = -10;
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.c; ctx.fill();
+          });
+        } else {
+          ctx.clearRect(0, 0, w, h);
+        }
+        requestAnimationFrame(loop);
+      }
+      loop();
+    }
+
+    // ==================== COUNT-UP STATS ====================
+    function animateCountUps() {
+      document.querySelectorAll('.count-up').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-target'), 10);
+        let cur = 0;
+        const step = Math.max(1, Math.ceil(target / 45));
+        const timer = setInterval(() => {
+          cur += step;
+          if (cur >= target) { el.textContent = target.toLocaleString('id-ID'); clearInterval(timer); }
+          else el.textContent = cur.toLocaleString('id-ID');
+        }, 28);
+      });
+    }
+
+    // ==================== THEME, MOTION & CUSTOM GIF LOGO ====================
+    function toggleTheme() {
+      appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', appState.theme);
+      document.documentElement.classList.toggle('dark', appState.theme === 'dark');
+      const icon = document.getElementById('theme-icon');
+      icon.setAttribute('data-lucide', appState.theme === 'dark' ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function toggleReducedMotion() {
+      appState.reducedMotion = !appState.reducedMotion;
+      document.documentElement.classList.toggle('reduce-motion', appState.reducedMotion);
+      showToast(appState.reducedMotion ? 'Mode Hemat Gerak aktif' : 'Mode Animasi Penuh aktif');
+    }
+
+    function handleCustomGifLogo(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const url = ev.target.result;
+        ['nav', 'hero'].forEach((prefix) => {
+          const gifEl = document.getElementById(`${prefix}-custom-gif`);
+          const svgEl = document.getElementById(`${prefix}-svg-logo`);
+          if (gifEl && svgEl) { gifEl.src = url; gifEl.classList.remove('hidden'); svgEl.classList.add('hidden'); }
+        });
+        showToast('Logo GIF kustom berhasil dipasang di Navbar & Hero!');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function downloadTruvoLogoSVG() {
+      const svgMarkup = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" width="640" height="240" fill="none"><g transform="translate(8,0)"><path d="M60 8 L102 27 L98 38 L60 21 L22 38 L18 27 Z" fill="#10B981"/><path d="M18 27 L29 35 L29 66 L18 76 Z" fill="#0F766E"/><path d="M102 27 L102 68 C102 90 82 104 60 112 C49 108 39 101 32 92 L41 84 C47 91 53 96 60 99 C76 92 90 82 90 65 L90 35 Z" fill="#0F766E"/><path d="M52 24 L60 20 L60 80 L52 86 Z" fill="#10B981"/><path d="M60 20 L68 24 L68 74 L60 80 Z" fill="#0D9488"/><path d="M20 87 L45 66 L53 74 L112 18 L116 25 L53 84 L45 76 L26 93 Z" fill="#06B6D4"/><path d="M26 93 L45 76 L53 84 L116 25 L112 35 L53 93 L45 84 L31 98 Z" fill="#0284C7"/></g><text x="136" y="78" font-family="'Plus Jakarta Sans', Inter, sans-serif" font-size="56" font-weight="800" fill="#0F172A">Truvo</text></svg>`;
+      const blob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Truvo-Official-Logo.svg';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+      showToast('Logo vektor Truvo (SVG) berhasil diunduh!');
+    }
+
+    function drawTruvoLogoCanvas(ctx, x, y, size) {
+      const s = size / 120;
+      ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+      ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(60,8); ctx.lineTo(102,27); ctx.lineTo(98,38); ctx.lineTo(60,21); ctx.lineTo(22,38); ctx.lineTo(18,27); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0F766E'; ctx.beginPath(); ctx.moveTo(18,27); ctx.lineTo(29,35); ctx.lineTo(29,66); ctx.lineTo(18,76); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(102,27); ctx.lineTo(102,68); ctx.bezierCurveTo(102,90,82,104,60,112); ctx.bezierCurveTo(49,108,39,101,32,92); ctx.lineTo(41,84); ctx.bezierCurveTo(47,91,53,96,60,99); ctx.bezierCurveTo(76,92,90,82,90,65); ctx.lineTo(90,35); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#10B981'; ctx.beginPath(); ctx.moveTo(52,24); ctx.lineTo(60,20); ctx.lineTo(60,80); ctx.lineTo(52,86); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0D9488'; ctx.beginPath(); ctx.moveTo(60,20); ctx.lineTo(68,24); ctx.lineTo(68,74); ctx.lineTo(60,80); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#06B6D4'; ctx.beginPath(); ctx.moveTo(20,87); ctx.lineTo(45,66); ctx.lineTo(53,74); ctx.lineTo(112,18); ctx.lineTo(116,25); ctx.lineTo(53,84); ctx.lineTo(45,76); ctx.lineTo(26,93); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#0284C7'; ctx.beginPath(); ctx.moveTo(26,93); ctx.lineTo(45,76); ctx.lineTo(53,84); ctx.lineTo(116,25); ctx.lineTo(112,35); ctx.lineTo(53,93); ctx.lineTo(45,84); ctx.lineTo(31,98); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    // ==================== LANGUAGE, CURRENCY & PRICING ====================
+    function setLanguage(lang) {
+      appState.lang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-btn-id').className = lang === 'id' ? 'px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition' : 'px-2 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-emerald-400 transition';
+      document.getElementById('lang-btn-en').className = lang === 'en' ? 'px-2 py-1.5 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950 transition' : 'px-2 py-1.5 rounded-lg text-[11px] font-extrabold text-slate-400 hover:text-emerald-400 transition';
+      applyTranslations();
+      renderMarketplace();
+    }
+
+    function applyTranslations() {
+      const dict = I18N[appState.lang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => { const k = el.getAttribute('data-i18n'); if (dict[k]) el.textContent = dict[k]; });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[k]) el.placeholder = dict[k]; });
+      updateHeroSlideContent();
+    }
+
+    function setCurrency(curr) {
+      appState.currency = curr;
+      document.getElementById('st-curr-label').textContent = curr;
+      document.getElementById('hero-mock-price').textContent = formatPrice(690);
+      updatePricingDisplays();
+      renderMarketplace();
+    }
+
+    function formatPrice(usdAmount) {
+      const cfg = CURRENCY_RATES[appState.currency] || CURRENCY_RATES.IDR;
+      return new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.code, maximumFractionDigits: 0 }).format(usdAmount * cfg.rate);
+    }
+
+    function formatPlanPrice(val) {
+      const cfg = CURRENCY_RATES[appState.currency] || CURRENCY_RATES.IDR;
+      return new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.code, maximumFractionDigits: cfg.code === 'IDR' ? 0 : 2 }).format(val);
+    }
+
+    function updatePricingDisplays() {
+      const cfg = CURRENCY_RATES[appState.currency];
+      document.getElementById('price-starter').textContent = formatPlanPrice(0);
+      document.getElementById('price-boost').textContent = formatPlanPrice(cfg.boost);
+      document.getElementById('price-pro').textContent = formatPlanPrice(cfg.pro);
+    }
+
+    // ==================== CHECKOUT PREVIEW MODAL ====================
+    function openCheckoutModal(plan) {
+      appState.selectedPlan = plan;
+      const cfg = CURRENCY_RATES[appState.currency];
+      document.getElementById('ck-plan-title').textContent = plan === 'boost'
+        ? (appState.lang === 'id' ? 'Boost Sorotan 7 Hari' : '7-Day Boost Listing')
+        : (appState.lang === 'id' ? 'Truvo Pro Seller (Bulanan)' : 'Truvo Pro Seller (Monthly)');
+      document.getElementById('ck-plan-price').textContent = formatPlanPrice(plan === 'boost' ? cfg.boost : cfg.pro);
+      document.getElementById('checkout-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+    function selectPayMethod(btn) {
+      document.querySelectorAll('.pay-opt').forEach((b) => { b.className = 'pay-opt glass-input py-2.5 rounded-xl'; });
+      btn.className = 'pay-opt py-2.5 rounded-xl border border-emerald-400 bg-emerald-500/20 text-emerald-300';
+    }
+    function confirmCheckoutDemo() {
+      closeCheckoutModal();
+      launchConfetti();
+      showToast(appState.selectedPlan === 'boost' ? 'Preview: Kredit Boost 7 Hari aktif!' : 'Preview: Status Truvo Pro Seller aktif!');
+    }
+
+    // ==================== NAVIGATION & HERO CAROUSEL ====================
+    function switchMainTab(tab) {
+      appState.activeTab = tab;
+      ['feed', 'studio', 'inspector', 'pro', 'legal', 'profile'].forEach((t) => {
+        const el = document.getElementById(`view-${t}`);
+        if (el) el.classList.toggle('hidden', t !== tab);
+      });
+      ['feed', 'studio', 'inspector', 'pro', 'legal'].forEach((t) => {
+        const btn = document.getElementById(`mtab-${t}`);
+        if (btn) btn.className = t === tab
+          ? 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-slate-950 shadow-md transition'
+          : 'shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold hover:bg-white/10 transition';
+      });
+      document.getElementById('hero-section').classList.toggle('hidden', tab !== 'feed');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function startHeroCarousel() {
+      clearInterval(appState.heroTimer);
+      appState.heroTimer = setInterval(() => goHeroSlide(appState.heroIdx + 1), 6500);
+    }
+    function goHeroSlide(idx) {
+      appState.heroIdx = (idx + 3) % 3;
+      updateHeroSlideContent();
+      document.querySelectorAll('.hero-dot').forEach((d, i) => {
+        d.className = i === appState.heroIdx ? 'hero-dot w-8 h-1.5 rounded-full bg-emerald-400 transition-all' : 'hero-dot w-3 h-1.5 rounded-full bg-slate-500/40 transition-all';
+      });
+      const bar = document.getElementById('hero-progress-bar');
+      bar.classList.remove('hero-bar-run'); void bar.offsetWidth; bar.classList.add('hero-bar-run');
+      startHeroCarousel();
+    }
+    function updateHeroSlideContent() {
+      const slide = I18N[appState.lang].heroSlides[appState.heroIdx];
+      document.getElementById('hero-badge').textContent = slide.badge;
+      document.getElementById('hero-title').textContent = slide.title;
+      document.getElementById('hero-desc').textContent = slide.desc;
+      document.getElementById('hero-mock-price').textContent = formatPrice(690);
+    }
+
+    // ==================== MARKETPLACE GRID & SCROLL REVEAL ====================
+    function renderFilterPills() {
+      document.getElementById('region-pills').innerHTML = REGIONS.map((r) => `
+        <button type="button" onclick="selectRegion('${r}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${r === appState.region ? 'bg-emerald-500 text-slate-950' : 'glass-input hover:border-emerald-400/50'}">${r}</button>
+      `).join('');
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map((c) => `
+        <button type="button" onclick="selectCategory('${c}')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition ${c === appState.category ? 'bg-cyan-500 text-slate-950' : 'glass-input hover:border-cyan-400/50'}">${c}</button>
+      `).join('');
+    }
+    function selectRegion(r) { appState.region = r; renderFilterPills(); renderMarketplace(); }
+    function selectCategory(c) { appState.category = c; renderFilterPills(); renderMarketplace(); }
+    function resetFeedFilters() { document.getElementById('global-search').value = ''; appState.region = 'All'; appState.category = 'Semua'; renderFilterPills(); renderMarketplace(); }
+
+    function renderCardHTML(item, idx = 0) {
+      const isFav = appState.favorites.includes(item.id);
+      return `
+        <article onclick="openDetailModal(${item.id})" style="transition-delay: ${Math.min(idx * 45, 250)}ms"
+          class="reveal-card glass-panel glass-card group rounded-2xl overflow-hidden flex flex-col cursor-pointer ${item.boosted ? 'border-amber-400/45' : ''}">
+          <div class="relative aspect-[4/3] bg-slate-950 overflow-hidden">
+            <img src="${item.image}" alt="${item.title}" loading="lazy" onerror="this.src=window.FALLBACK_IMG"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            <div class="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
+              ${item.boosted ? '<span class="px-2 py-0.5 rounded-md boost-badge text-slate-950 text-[10px] font-extrabold shadow">★ BOOSTED</span>' : ''}
+              <span class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 text-[10px] font-extrabold shadow">LIVE</span>
+              <span class="px-2 py-0.5 rounded-md bg-slate-950/80 text-cyan-300 font-mono text-[10px] font-bold">${item.code}</span>
+            </div>
+            <button type="button" onclick="toggleFavorite(event, ${item.id}, this)" aria-label="Favorite"
+              class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-slate-950/70 backdrop-blur-md flex items-center justify-center hover:scale-110 transition">
+              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-rose-500 text-rose-500' : 'text-white'}"></i>
+            </button>
+            <span class="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-slate-950/75 text-white font-mono text-[10px]">${item.utcTime}</span>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+            <div>
+              <h3 class="text-sm font-bold line-clamp-2 leading-snug group-hover:text-emerald-400 transition">${item.title}</h3>
+              <p class="text-base font-extrabold text-emerald-500 dark:text-emerald-400 mt-1">${formatPrice(item.priceUSD)}</p>
+              <p class="text-[11px] text-slate-400 line-clamp-2 mt-1">${item.defects}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-500/20 flex items-center justify-between text-[11px]">
+              <span class="font-semibold">${item.flag} ${item.city}</span>
+              <span class="font-mono text-[10px] text-cyan-400">SHA: ${item.shaShort.slice(0, 8)}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMarketplace() {
+      const q = document.getElementById('global-search').value.trim().toLowerCase();
+      const filtered = listings.filter((item) => {
+        const matchReg = appState.region === 'All' || item.region === appState.region;
+        const matchCat = appState.category === 'Semua' || item.category === appState.category;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.city.toLowerCase().includes(q) || item.code.toLowerCase().includes(q);
+        return matchReg && matchCat && matchQ;
+      });
+
+      document.getElementById('feed-count').textContent = appState.lang === 'id' ? `${filtered.length} barang terverifikasi` : `${filtered.length} verified listings`;
+      const grid = document.getElementById('marketplace-grid');
+      const empty = document.getElementById('feed-empty');
+      if (filtered.length === 0) { grid.innerHTML = ''; empty.classList.remove('hidden'); lucide.createIcons(); return; }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map((item, idx) => renderCardHTML(item, idx)).join('');
+      lucide.createIcons();
+
+      // Staggered Scroll Reveal via IntersectionObserver
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('revealed'); io.unobserve(en.target); } });
+      }, { threshold: 0.06 });
+      grid.querySelectorAll('.reveal-card').forEach((card) => io.observe(card));
+    }
+
+    // ==================== AUTH MODAL & FAVORITES ====================
+    function openAuthModal(mode = 'login') { setAuthMode(mode); document.getElementById('auth-modal').classList.remove('hidden'); lucide.createIcons(); }
+    function closeAuthModal() { document.getElementById('auth-modal').classList.add('hidden'); }
+    function setAuthMode(mode) {
+      appState.authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-tab-login').className = !isReg ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950' : 'py-2 rounded-xl text-xs font-bold text-slate-400';
+      document.getElementById('auth-tab-register').className = isReg ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-slate-950' : 'py-2 rounded-xl text-xs font-bold text-slate-400';
+      document.getElementById('auth-name-field').classList.toggle('hidden', !isReg);
+      document.getElementById('pw-strength-wrap').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'Daftar Akun Baru' : 'Masuk Sekarang';
+    }
+    function togglePasswordVis() {
+      const inp = document.getElementById('auth-password');
+      const ic = document.getElementById('eye-pw');
+      const isPw = inp.type === 'password';
+      inp.type = isPw ? 'text' : 'password';
+      ic.setAttribute('data-lucide', isPw ? 'eye-off' : 'eye');
+      lucide.createIcons();
+    }
+    function updatePasswordStrength(val) {
+      const bar = document.getElementById('pw-strength-bar');
+      let s = 0; if (val.length >= 6) s++; if (/[A-Z]/.test(val) && /[0-9]/.test(val)) s++; if (val.length >= 10) s++;
+      bar.style.width = !val ? '0%' : s === 1 ? '33%' : s === 2 ? '66%' : '100%';
+      bar.className = `h-full transition-all ${s <= 1 ? 'bg-rose-500' : s === 2 ? 'bg-amber-400' : 'bg-emerald-400'}`;
+    }
+    function handleOAuthLogin(provider) {
+      const label = provider === 'google' ? 'Google' : 'Facebook';
+      setLoggedInUser({ name: `Alex (${label})`, email: `alex@${provider}.com` });
+      closeAuthModal();
+      showToast(`Berhasil masuk via ${label}!`);
+    }
+    function handleEmailAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value.trim();
+      const name = document.getElementById('auth-name').value.trim() || email.split('@')[0];
+      setLoggedInUser({ name, email });
+      closeAuthModal();
+      showToast('Selamat datang di Truvo Global!');
+    }
+    function setLoggedInUser(user) {
+      appState.user = user;
+      try { localStorage.setItem('truvo_user', JSON.stringify(user)); } catch (e) {}
+      document.getElementById('nav-auth-btn').classList.add('hidden');
+      document.getElementById('nav-user-menu').classList.remove('hidden');
+      const init = user.name.slice(0, 2).toUpperCase();
+      ['nav-user-avatar', 'prof-avatar'].forEach(id => document.getElementById(id).textContent = init);
+      ['nav-user-name', 'dd-user-name', 'prof-name'].forEach(id => document.getElementById(id).textContent = user.name);
+      ['dd-user-email', 'prof-email'].forEach(id => document.getElementById(id).textContent = user.email);
+    }
+    function toggleProfileDropdown() { document.getElementById('profile-dropdown').classList.toggle('hidden'); }
+    function handleSignOut() {
+      appState.user = null;
+      try { localStorage.removeItem('truvo_user'); } catch (e) {}
+      document.getElementById('profile-dropdown').classList.add('hidden');
+      document.getElementById('nav-user-menu').classList.add('hidden');
+      document.getElementById('nav-auth-btn').classList.remove('hidden');
+      showToast('Anda telah keluar.');
+    }
+    function toggleFavorite(e, id, btn) {
+      e.stopPropagation();
+      if (btn) { btn.classList.add('heart-pop'); setTimeout(() => btn.classList.remove('heart-pop'), 360); }
+      const idx = appState.favorites.indexOf(id);
+      if (idx === -1) appState.favorites.push(id); else appState.favorites.splice(idx, 1);
+      try { localStorage.setItem('truvo_favorites', JSON.stringify(appState.favorites)); } catch (e) {}
+      document.getElementById('dd-fav-count').textContent = appState.favorites.length;
+      renderMarketplace();
+    }
+    function openProfileView(mode) { document.getElementById('profile-dropdown').classList.add('hidden'); switchMainTab('profile'); renderProfileView(mode); }
+    function renderProfileView(mode) {
+      const items = mode === 'favorites' ? listings.filter(i => appState.favorites.includes(i.id)) : listings.filter(i => appState.user && i.sellerName === appState.user.name);
+      const grid = document.getElementById('profile-grid');
+      grid.innerHTML = items.length ? items.map((i, idx) => renderCardHTML(i, idx)).join('') : `<div class="col-span-full glass-panel rounded-2xl p-10 text-center text-xs text-slate-400">Belum ada barang di daftar ini.</div>`;
+      grid.querySelectorAll('.reveal-card').forEach(c => c.classList.add('revealed'));
+      lucide.createIcons();
+    }
+
+    // ==================== DETAIL MODAL ====================
+    function openDetailModal(id) {
+      const item = listings.find((x) => x.id === id);
+      if (!item) return;
+      appState.activeDetailItem = item;
+      document.getElementById('md-code').textContent = item.code;
+      document.getElementById('md-img').src = item.image;
+      document.getElementById('md-time-badge').textContent = item.utcTime;
+      document.getElementById('md-title').textContent = item.title;
+      document.getElementById('md-price').textContent = formatPrice(item.priceUSD);
+      document.getElementById('md-location').textContent = `${item.flag} ${item.city}, ${item.region} • ${item.category}`;
+      document.getElementById('md-sha').textContent = item.shaShort;
+      document.getElementById('md-defects').textContent = item.defects;
+      document.getElementById('detail-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+    function closeDetailModal() { document.getElementById('detail-modal').classList.add('hidden'); }
+    function buildSafeTradeMessage() {
+      const i = appState.activeDetailItem;
+      return `Halo, saya tertarik dengan "${i.title}" (${formatPrice(i.priceUSD)}) di Truvo Global. Kode Bukti: ${i.code} | SHA-256: ${i.shaShort}`;
+    }
+    function openSafeTradeWA() { window.open(`https://wa.me/?text=${encodeURIComponent(buildSafeTradeMessage())}`, '_blank', 'noopener'); }
+    function openSafeTradeTG() { window.open(`https://t.me/share/url?url=https://truvo.global&text=${encodeURIComponent(buildSafeTradeMessage())}`, '_blank', 'noopener'); }
+    function copySafeTradeMsg() { copyText(buildSafeTradeMessage(), 'Pesan transaksi aman disalin!'); }
+
+    // ==================== LIVE PROOF STUDIO & REAL SHA-256 ====================
+    function updateClocks() {
+      const now = new Date();
+      const utc = now.toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      const elUtc = document.getElementById('clock-utc');
+      const elHeroUtc = document.getElementById('hero-live-utc');
+      const elLoc = document.getElementById('clock-local');
+      if (elUtc) elUtc.textContent = utc;
+      if (elHeroUtc) elHeroUtc.textContent = utc;
+      if (elLoc) elLoc.textContent = now.toLocaleString(appState.lang === 'id' ? 'id-ID' : 'en-US');
+    }
+    function randomizeStudioCode() {
+      appState.studioCode = `TRV-${Math.floor(1000 + Math.random() * 9000)}`;
+      document.getElementById('studio-code').textContent = appState.studioCode;
+      document.getElementById('webcam-hud-code').textContent = appState.studioCode;
+    }
+    async function computeSHA256(arrayBuffer, extraText = '') {
+      const extraBytes = new TextEncoder().encode(extraText);
+      const combined = new Uint8Array(arrayBuffer.byteLength + extraBytes.byteLength);
+      combined.set(new Uint8Array(arrayBuffer), 0);
+      combined.set(extraBytes, arrayBuffer.byteLength);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', combined);
+      return Array.from(new Uint8Array(hashBuffer)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+    async function handleStudioFile(e, sourceType) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const sha = await computeSHA256(buf, `${appState.studioCode}|${new Date().toISOString()}`);
+      const reader = new FileReader();
+      reader.onload = (ev) => setStudioPhoto(ev.target.result, sourceType, sha);
+      reader.readAsDataURL(file);
+    }
+    async function openWebcamModal() {
+      if (!navigator.mediaDevices?.getUserMedia) { showToast('Webcam tidak tersedia.', 'error'); return; }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } }, audio: false });
+        appState.webcamStream = stream;
+        document.getElementById('webcam-video').srcObject = stream;
+        document.getElementById('webcam-modal').classList.remove('hidden');
+      } catch (err) { showToast('Izin kamera ditolak.', 'error'); }
+    }
+    function closeWebcamModal() {
+      if (appState.webcamStream) { appState.webcamStream.getTracks().forEach((t) => t.stop()); appState.webcamStream = null; }
+      document.getElementById('webcam-modal').classList.add('hidden');
+    }
+    function captureWebcamFrame() {
+      const v = document.getElementById('webcam-video');
+      if (!v.videoWidth) return;
+      const c = document.createElement('canvas'); c.width = v.videoWidth; c.height = v.videoHeight;
+      c.getContext('2d').drawImage(v, 0, 0);
+      closeWebcamModal();
+      c.toBlob(async (blob) => {
+        const sha = await computeSHA256(await blob.arrayBuffer(), `${appState.studioCode}|${new Date().toISOString()}`);
+        setStudioPhoto(c.toDataURL('image/jpeg', 0.92), 'live', sha);
+      }, 'image/jpeg', 0.92);
+    }
+    function loadStudioDemo() {
+      const c = document.createElement('canvas'); c.width = 900; c.height = 640;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 900, 640);
+      ctx.fillStyle = '#1e293b'; roundRect(ctx, 110, 100, 260, 440, 32); ctx.fill();
+      ctx.fillStyle = '#10b981'; roundRect(ctx, 126, 118, 228, 404, 22); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('DEMO ITEM', 240, 325);
+      ctx.save(); ctx.translate(620, 320); ctx.rotate(-0.04);
+      ctx.fillStyle = '#fefce8'; roundRect(ctx, -175, -115, 350, 230, 12); ctx.fill();
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 42px monospace'; ctx.fillText(appState.studioCode, 0, 12);
+      ctx.fillStyle = '#059669'; ctx.font = '700 15px sans-serif'; ctx.fillText('TRUVO LIVE CHALLENGE', 0, -52);
+      ctx.restore();
+      if (!document.getElementById('st-title').value.trim()) document.getElementById('st-title').value = 'Sony WH-1000XM5 Silver Fullset';
+      if (!document.getElementById('st-price').value.trim()) document.getElementById('st-price').value = appState.currency === 'IDR' ? '3800000' : '240';
+      if (!document.getElementById('st-city').value.trim()) document.getElementById('st-city').value = 'Pacitan';
+      c.toBlob(async (blob) => {
+        const sha = await computeSHA256(await blob.arrayBuffer(), `${appState.studioCode}|${new Date().toISOString()}`);
+        setStudioPhoto(c.toDataURL('image/png'), 'live', sha);
+        showToast('Foto demo & hash SHA-256 siap!');
+      }, 'image/png');
+    }
+    function setStudioPhoto(dataUrl, sourceType, sha) {
+      const img = new Image();
+      img.onload = () => {
+        appState.studioImg = img; appState.studioSource = sourceType; appState.studioSha = sha;
+        document.getElementById('studio-preview-img').src = dataUrl;
+        document.getElementById('studio-preview-wrap').classList.remove('hidden');
+        const bar = document.getElementById('sha-progress-bar');
+        bar.style.width = '15%';
+        setTimeout(() => { bar.style.width = '100%'; }, 80);
+        document.getElementById('studio-sha-display').textContent = sha;
+        const badge = document.getElementById('studio-source-badge');
+        badge.textContent = sourceType === 'live' ? 'LIVE CAPTURE' : 'UPLOAD';
+        badge.className = sourceType === 'live' ? 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[11px] font-extrabold' : 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 text-[11px] font-extrabold';
+      };
+      img.src = dataUrl;
+    }
+    function clearStudioPhoto() { appState.studioImg = null; document.getElementById('studio-preview-wrap').classList.add('hidden'); }
+
+    function renderStudioCard() {
+      const err = document.getElementById('studio-error'); err.classList.add('hidden');
+      const title = document.getElementById('st-title').value.trim();
+      const rawPrice = parseFloat(document.getElementById('st-price').value);
+      const city = document.getElementById('st-city').value.trim();
+      const region = document.getElementById('st-region').value;
+      const defects = document.getElementById('st-defects').value.trim() || 'Inspect physically during meetup.';
+      if (!appState.studioImg || !title || isNaN(rawPrice) || !city) { err.textContent = 'Lengkapi foto, nama barang, harga, dan kota terlebih dahulu.'; err.classList.remove('hidden'); return; }
+
+      const cfg = CURRENCY_RATES[appState.currency];
+      const formattedPrice = new Intl.NumberFormat(cfg.locale, { style: 'currency', currency: cfg.code, maximumFractionDigits: 0 }).format(rawPrice);
+      const utcNow = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
+      const canvas = document.getElementById('studio-canvas'); const ctx = canvas.getContext('2d');
+      const W = 900, H = 1150;
+
+      ctx.fillStyle = '#060b16'; ctx.fillRect(0, 0, W, H);
+      const grad = ctx.createLinearGradient(0, 0, W, 160); grad.addColorStop(0, '#064e3b'); grad.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, W, 160);
+      drawTruvoLogoCanvas(ctx, 36, 34, 88);
+
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 34px sans-serif'; ctx.textAlign = 'left'; ctx.fillText('Truvo Global', 138, 68);
+      ctx.fillStyle = '#34d399'; ctx.font = '800 15px monospace'; ctx.fillText('TRUVO LIVE PROOF', 138, 100);
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '500 14px monospace'; ctx.fillText(utcNow, 138, 130);
+      ctx.fillStyle = '#a7f3d0'; ctx.font = '700 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CHALLENGE CODE', 727, 62);
+      ctx.fillStyle = '#ffffff'; ctx.font = '800 34px monospace'; ctx.fillText(appState.studioCode, 727, 104);
+
+      ctx.save(); roundRect(ctx, 40, 185, 820, 510, 20); ctx.clip();
+      const img = appState.studioImg; const ir = img.width / img.height, fr = 820 / 510;
+      let dw, dh, dx, dy;
+      if (ir > fr) { dh = 510; dw = 510 * ir; dx = 40 - (dw - 820) / 2; dy = 185; }
+      else { dw = 820; dh = 820 / ir; dx = 40; dy = 185 - (dh - 510) / 2; }
+      ctx.drawImage(img, dx, dy, dw, dh);
+      ctx.save(); ctx.globalAlpha = 0.16; drawTruvoLogoCanvas(ctx, 390, 355, 120); ctx.globalAlpha = 1;
+      ctx.translate(450, 495); ctx.rotate(-0.22); ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.font = '800 28px monospace'; ctx.textAlign = 'center';
+      ctx.fillText(`TRUVO GLOBAL • ${appState.studioCode}`, 0, 0); ctx.restore(); ctx.restore();
+
+      roundRect(ctx, 40, 720, 820, 330, 20); ctx.fillStyle = '#0f172a'; ctx.fill(); ctx.strokeStyle = 'rgba(16,185,129,0.4)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = '800 30px sans-serif'; ctx.fillText(title.slice(0, 42), 70, 772);
+      ctx.fillStyle = '#34d399'; ctx.font = '800 28px sans-serif'; ctx.fillText(formattedPrice, 70, 814);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 18px sans-serif'; ctx.fillText(`${city}, ${region}`, 70, 850);
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '500 19px sans-serif'; ctx.fillText(`Condition: ${defects.slice(0, 62)}`, 70, 898);
+      roundRect(ctx, 70, 932, 760, 88, 12); ctx.fillStyle = '#020617'; ctx.fill();
+      ctx.fillStyle = '#94a3b8'; ctx.font = '700 13px monospace'; ctx.fillText('CLIENT-SIDE SHA-256 DIGITAL FINGERPRINT:', 90, 960);
+      ctx.fillStyle = '#22d3ee'; ctx.font = '700 16px monospace'; ctx.fillText(appState.studioSha.slice(0, 48) + '...', 90, 994);
+      ctx.fillStyle = '#020617'; ctx.fillRect(0, 1075, W, 75); ctx.fillStyle = '#94a3b8'; ctx.font = '500 15px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Generated locally via Truvo Global • Visual proof tool only (Non-Escrow)', W / 2, 1118);
+
+      appState.studioRenderedUrl = canvas.toDataURL('image/png');
+      document.getElementById('studio-card-placeholder').classList.add('hidden');
+      const out = document.getElementById('studio-card-output'); out.src = appState.studioRenderedUrl; out.classList.remove('hidden');
+      document.getElementById('studio-actions').classList.remove('hidden');
+      showToast('Kartu Bukti PNG 900×1150 siap!');
+    }
+
+    function downloadStudioPNG() {
+      if (!appState.studioRenderedUrl) return;
+      const a = document.createElement('a'); a.download = `TruvoGlobal-${appState.studioCode}.png`; a.href = appState.studioRenderedUrl;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+    function shareStudioProof() {
+      copyText(`[TRUVO GLOBAL • ${appState.studioCode}] ${document.getElementById('st-title').value.trim()} | SHA-256: ${appState.studioSha.slice(0, 16)}...`, 'Teks bukti disalin!');
+    }
+    function publishStudioListing() {
+      const title = document.getElementById('st-title').value.trim();
+      const usdPrice = (parseFloat(document.getElementById('st-price').value) || 0) / CURRENCY_RATES[appState.currency].rate;
+      const region = document.getElementById('st-region').value;
+      const flags = { Indonesia: '🇮🇩', Singapore: '🇸🇬', Japan: '🇯🇵', UK: '🇬🇧', USA: '🇺🇸', EU: '🇪🇺' };
+      listings.unshift({
+        id: Date.now(), title, category: document.getElementById('st-category').value, region, flag: flags[region] || '🌐',
+        city: document.getElementById('st-city').value.trim(), priceUSD: usdPrice, code: appState.studioCode,
+        shaShort: `${appState.studioSha.slice(0, 8)}...${appState.studioSha.slice(-4)}`,
+        utcTime: new Date().toISOString().replace('T', ' ').slice(0, 16) + ' UTC',
+        sellerName: appState.user ? appState.user.name : 'Verified Seller',
+        defects: document.getElementById('st-defects').value.trim() || 'Inspected live via Truvo Studio.',
+        image: document.getElementById('studio-preview-img').src, isLive: true,
+        boosted: document.getElementById('st-boost-toggle').checked
+      });
+      switchMainTab('feed'); resetFeedFilters(); launchConfetti();
+      showToast(`"${title}" berhasil tayang di Etalase Global!`);
+    }
+
+    // ==================== HONEST PROOF INSPECTOR ====================
+    async function inspectUploadedFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const sha = await computeSHA256(await file.arrayBuffer());
+      appState.inspectedSha = sha;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const mins = Math.max(0, Math.round((Date.now() - file.lastModified) / 60000));
+          document.getElementById('insp-results').classList.remove('hidden');
+          document.getElementById('insp-img').src = ev.target.result;
+          document.getElementById('insp-size').textContent = `${(file.size / 1024).toFixed(1)} KB`;
+          document.getElementById('insp-dims').textContent = `${img.width} × ${img.height} px`;
+          document.getElementById('insp-mime').textContent = file.type || 'unknown';
+          document.getElementById('insp-delta').textContent = mins < 60 ? `${mins} min ago` : mins < 1440 ? `${Math.round(mins / 60)} hrs ago` : `${Math.round(mins / 1440)} days ago`;
+          document.getElementById('insp-sha').textContent = sha;
+          const isFresh = img.width >= 600 && mins < 1440;
+          const box = document.getElementById('insp-verdict-box');
+          box.className = isFresh ? 'p-3.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-400 text-xs font-bold' : 'p-3.5 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs font-bold';
+          box.textContent = isFresh ? 'Pemeriksaan Lokal: Resolusi tajam & file relatif baru (< 24 jam).' : 'Peringatan Lokal: Resolusi rendah atau file sudah lama dimodifikasi.';
+          compareInspectorHash();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function compareInspectorHash() {
+      const target = document.getElementById('insp-compare-input').value.trim().toLowerCase();
+      const status = document.getElementById('insp-compare-status');
+      if (!target || !appState.inspectedSha) { status.textContent = ''; return; }
+      const match = appState.inspectedSha.toLowerCase().startsWith(target);
+      status.className = `text-[11px] font-extrabold ${match ? 'text-emerald-400' : 'text-rose-400'}`;
+      status.textContent = match ? '✓ COCOK! Hash SHA-256 sesuai dengan file ini.' : '✕ TIDAK COCOK! File berbeda atau telah diubah.';
+    }
+
+    // ==================== CONFETTI & UTILITIES ====================
+    function launchConfetti() {
+      if (appState.reducedMotion) return;
+      const c = document.getElementById('confetti-canvas');
+      c.width = window.innerWidth; c.height = window.innerHeight; c.classList.remove('hidden');
+      const ctx = c.getContext('2d');
+      const colors = ['#10b981', '#06b6d4', '#f59e0b', '#6366f1', '#f43f5e'];
+      const parts = Array.from({ length: 85 }, () => ({ x: Math.random() * c.width, y: -20 - Math.random() * 120, vx: (Math.random() - 0.5) * 6, vy: 3 + Math.random() * 5, size: 5 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)], rot: Math.random() * 360 }));
+      let frames = 0;
+      function tick() {
+        ctx.clearRect(0, 0, c.width, c.height);
+        parts.forEach((p) => { p.x += p.vx; p.y += p.vy; p.rot += 6; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot * Math.PI / 180); ctx.fillStyle = p.color; ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6); ctx.restore(); });
+        if (++frames < 110) requestAnimationFrame(tick); else c.classList.add('hidden');
+      }
+      tick();
+    }
+    function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+    function copyText(text, msg) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.focus(); ta.select(); try { document.execCommand('copy'); showToast(msg); } catch (e) {} document.body.removeChild(ta); }
+    function showToast(msg, type = 'success') {
+      const c = document.getElementById('toast-container'); const el = document.createElement('div');
+      el.className = `${type === 'error' ? 'bg-rose-600' : 'bg-slate-900/95 border border-emerald-400/40'} text-white px-4 py-3 rounded-xl shadow-2xl backdrop-blur-md text-xs font-bold transition-all duration-300 opacity-0 translate-y-2`;
+      el.textContent = msg; c.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => { el.classList.add('opacity-0', 'translate-y-2'); setTimeout(() => el.remove(), 300); }, 2800);
+    }
+  </script>
+</body>
+</html>
